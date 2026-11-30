@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include "f16common.h"
-
+#include <Joystick.h>
 /*
 Variable model
 ==============
