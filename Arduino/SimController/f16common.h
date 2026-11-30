@@ -288,12 +288,13 @@ Byte mismatch error, bytes sent does not match var datatype
 #define MODEACTIVE      0x200
 #define MODESTBY        0x400
 // HUD indexer
-#define IDXAOAABOVE     0x800
-#define IDXAOAON        0x1000
-#define IDXAOABELOW     0x2000
-#define IDXRDY          0x4000
-#define IDXARNWS        0x8000
-#define IDXDISC         0x10000
+#define IDXRDY          0x800
+#define IDXARNWS        0x1000
+#define IDXDISC         0x2000
+#define IDXAOAABOVE     0x4000
+#define IDXAOAON        0x8000
+#define IDXAOABELOW     0x10000
+
 // right eyebrows
 #define EBENGFIRE       0x20000
 #define EBENGINE        0x40000
