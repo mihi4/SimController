@@ -117,8 +117,8 @@ public:
 	// Instrument Panel data
 	// **********************
 
-	unsigned short oilPressure = 0; // 0-10000 (0-100 * 100)
-	unsigned short nozzlePos = 0; // 0-10000 (0-100 * 100)
+	unsigned short oilPressure = 0; // 0-10000 (raw value 0-100)*FLOATMULT
+	unsigned short nozzlePos = 0; // 0-10000 (raw value 0-100)*FLOATMULT
 	unsigned short rpm = 0; // 0-65535, scale is not linear
 	unsigned short ftit = 0; //0-65535, scale is not linear!
 
@@ -141,7 +141,7 @@ public:
 	std::string altCalibration = "    "; // e.g. 2992, 1015
 	std::string altThousands = "   ";
 	short vvi = 0; // original zDot is float value, ft/sec -6000 to 6000
-	short aoa = 0;	// original alpha is float value degrees, multiply with 100(?)
+	short aoa = 0;	// original alpha is float value -25 - +25 degrees, multiply with FLOATMULT
 
 	// all hsi values are floats, multiply / divide by FLOATMULT
 	short hsiCourseDeviation = 0;
