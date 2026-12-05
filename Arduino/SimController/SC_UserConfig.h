@@ -47,7 +47,7 @@
   //#define NewDevice         //placeholder. Use this line to activate your own code to drive other, specific hardware
   //#define BUPRadio          //activate special procedures to drive the Backup Radio Panel
   //#define CMDS              //activate special procedures to drive the CMDS Panel
-  //#define MIJOYSTICK        // use my IOController part for it
+  #define MIJOYSTICK        // use my IOController part for it
   //#define BUPADI
   //#define MIMAGSWITCH       // implementation of giovannis DIY magSwitch solution
 
