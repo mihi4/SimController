@@ -1,4 +1,10 @@
-#include <Joystick.h>
+ #ifdef ESP
+   #include <Joystick_ESP32S2.h>
+ #else
+   #include <Joystick.h>
+ #endif
+
+
 #include <Adafruit_MCP23017.h>
 #include "RotaryEncOverMCP.h"
 // #include "./rotary.h"
@@ -144,7 +150,7 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {RWRSTART,  IM_BUTTON, 0}, // push button
       {NOTUSED, 0, 0}, // rwr rotary pos 1
       {NOTUSED, 0, 0}, // rwr rotary pos 2
-      {NOTUSED, 0, 0}, //
+      {NOTUSED, 0, 0}, // FIXXXME add HSI Rotaries and button here
       {NOTUSED, 0, 0}, //
       {NOTUSED, 0, 0}, //
       {NOTUSED, 0, 0}, //
@@ -176,13 +182,14 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
 *       Rotaris on MCP config
 **************************************/
 
-#define ENCNUM 2 // number of encoders over 23017, 1 on RWR, 1 on INSTR (2 on HSI are directly connected)
+#define ENCNUM 3 // number of encoders over 23017, 1 on RWR, 1 on INSTR, 1 on HSI
 
 /* Array of all rotary encoder and their pins and halfstep status*/
 
 RotaryEncOverMCP rotaryEncoders[ENCNUM] = {
   RotaryEncOverMCP(&mcp0, 5, 6, &RotaryEncoderChanged, 0, false),
   RotaryEncOverMCP(&mcp1, 10, 11, &RotaryEncoderChanged, 1, false),
+  RotaryEncOverMCP(&mcp1, 12, 13, &RotaryEncoderChanged, 2, false) // FIXXXME those are dummy pins
 };
 
 uint8_t mcpRotaryButtons[ENCNUM][2] = {
@@ -254,7 +261,7 @@ void updateInputs()  {
             InputMapping mapping = allMappings[mcp][input];
             byte baseBtnNum = mapping.btnNum;
             if (baseBtnNum != NOTUSED) {
-                joyButtons[baseBtnNum] = inputValue;  // set base button of input to pin value, now calculate if 2nd or middle pos must be set
+                joyButtons[baseBtnNum] = inputValue;  // set base button of input to pin value (for buttons), now calculate if 2nd or middle pos must be set
                 if (mapping.mode == IM_MULTI) { // 2 or 3way switch connected to input
                     if (mapping.nextPositive) { // is it the first position config? set middle/secondary pos to true temporarily
                         first3pos = inputValue;
@@ -385,7 +392,7 @@ void checkConfigSwitch() {
 
 
 /*************************************
-*       HSI config   ### FIXXXME implement rotary/button over 23017 above!
+*       HSI config
 **************************************/
 
 /*
