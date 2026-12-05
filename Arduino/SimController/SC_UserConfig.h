@@ -47,9 +47,9 @@
   //#define NewDevice         //placeholder. Use this line to activate your own code to drive other, specific hardware
   //#define BUPRadio          //activate special procedures to drive the Backup Radio Panel
   //#define CMDS              //activate special procedures to drive the CMDS Panel
-  //#define miJoystick        // use my IOController part for it
-  //#define BupADI
-  //#define miMagSwitch       // implementation of giovannis DIY magSwitch solution
+  //#define MIJOYSTICK        // use my IOController part for it
+  //#define BUPADI
+  //#define MIMAGSWITCH       // implementation of giovannis DIY magSwitch solution
 
 //BASIC SETTINGS
 #define BAUDRATE 115200 // 57600 //    115200       // serial connection speed

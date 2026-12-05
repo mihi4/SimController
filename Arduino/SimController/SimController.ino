@@ -112,6 +112,16 @@ unsigned long gap = 0;
 #include "SC_UserConfig.h"
 #include "SCComms.h"
 
+#ifdef MIJOYSTICK
+	#include "SC_Joystick.h"
+#endif
+#ifdef BUPADI
+	#include "SC_BackupADI.h"
+#endif
+#ifdef MIMAGSWITCH
+	#include "SC_Magswitch.h"
+#endif
+
 #ifdef DED_PFL
 	#include "SC_DED_PFL.h"
 #endif
