@@ -27,7 +27,7 @@ returns <Y>
 
 *********** ERROR CODES from Arduino **********
 
-<E1> 
+<E1>
 WRONG VAR; data variable sent not found in local var list
 
 <E2>
@@ -50,7 +50,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define CMDESC 0x1B  // use ESC (dec 27) to escape value 62 ('>') and itself in byte order
 
 /* vartype defines */
-#define VARCHAR     1  
+#define VARCHAR     1
 #define VARSHORT    2
 #define VARINT      2
 #define VARLONG     4   // unsigned long = 8 byte in win, 4 bytes on Arduino!!!
@@ -76,6 +76,9 @@ Byte mismatch error, bytes sent does not match var datatype
 #define MODSPEEDBRK   71
 #define MODFFI        72
 #define MODDED        79
+#define MODJOYSTICK   100
+#define MODBUPADI     101
+#define MODMAGSWITCH  102
 
 
 
@@ -85,7 +88,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define BLINKSLOW    600  // intervalls in milliseconds for blinking warning lights
 #define BLINKFAST    250
 
-// variable numbers to use to configure data to get from F16Data.h 
+// variable numbers to use to configure data to get from F16Data.h
 // let's see if 255 values are enough ;-) (light- and statusbits are stored in 1- or 2-byte vars
 #define SIMSTATES           1
 #define SIMPLANEFLYING  0x01   // true, if player is attached to plane, FLYING in enum FlyStates
@@ -104,7 +107,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define RELAYSTATES         3
 // bits for relays
 #define RLYWEIGHTONWHEELS  0x01   // true, if WOW
-#define RLYAUTOPILOT       0x02    
+#define RLYAUTOPILOT       0x02
 #define RLYPARKINGBRAKE    0x04
 #define RLYFLTCTLBIT       0x08
 #define RLYSPEEDBRAKE      0x10
@@ -144,7 +147,7 @@ Byte mismatch error, bytes sent does not match var datatype
 // different order because of soldering on hardware
 // set those to "original" values - topleft to bottomright - if necessary
 #define CPSEAT      0x01
-#define CPNWS       0x02 
+#define CPNWS       0x02
 #define CPANTISKID  0x04
 #define CPHOOK      0x08
 #define CPAVIONICS  0x10
@@ -196,7 +199,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define FTIT                28
 
 // **********************
-// Right Instrument Panel 
+// Right Instrument Panel
 // **********************
 
 #define FUELFLOW            29
@@ -208,13 +211,13 @@ Byte mismatch error, bytes sent does not match var datatype
 #define DEDLINE5            34
 
 // **********************
-// Main Instrument Panel 
+// Main Instrument Panel
 // **********************
 
 #define KIAS                35
 #define MACH                36
 #define ALTTHOUSANDS        37
-#define ALTPOINTER          38   
+#define ALTPOINTER          38
 #define ALTITUDE            39
 #define ALTCAL              40
 #define VVIVAL              41
@@ -232,7 +235,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define HSILOCALIZERCOURSE     51 // HSI_VAL_LOCALIZER_CRS
 #define HSIAIRBASEX            52 // HSI_VAL_AIRBASE_X
 #define HSIAIRBASEY            53 // HSI_VAL_AIRBASE_Y
-#define HSIMODE                54 
+#define HSIMODE                54
 
 // HSIMODES
 #define MODE_ILS_TACAN               0
@@ -268,7 +271,7 @@ Byte mismatch error, bytes sent does not match var datatype
 // Nothing here to output, data for 12V relays (magnetic switches) is in separate var, all lights for MM5451 are in InstPanellights
 
 // **********************
-// All InstPanel lights 
+// All InstPanel lights
 // **********************
 
 #define INSTPANELLIGHTS          58
@@ -340,7 +343,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define AVTRCTVS    0x20000
 #define FLTCTLRUN   0x40000
 #define FLTCTLFAIL  0x80000
-#define TESTA       0x100000   
+#define TESTA       0x100000
 #define TESTB       0x200000
 #define TESTC       0x400000
 #define TESTD       0x800000
@@ -351,38 +354,38 @@ Byte mismatch error, bytes sent does not match var datatype
 
 // ECM data
 #define ECMLIGHTS       72
-#define ECM1S       0x01    
-#define ECM1A       0x02    
-#define ECM1F       0x04    
-#define ECM1T       0x08    
-#define ECM2S       0x10    
-#define ECM2A       0x20    
-#define ECM2F       0x40    
-#define ECM2T       0x80    
-#define ECM3S       0x100    
-#define ECM3A       0x200    
-#define ECM3F       0x400    
-#define ECM3T       0x800    
-#define ECM4S       0x1000    
-#define ECM4A       0x2000    
-#define ECM4F       0x4000    
-#define ECM4T       0x8000    
-#define ECM5S       0x10000    
-#define ECM5A       0x20000    
-#define ECM5F       0x40000    
-#define ECM5T       0x80000    
+#define ECM1S       0x01
+#define ECM1A       0x02
+#define ECM1F       0x04
+#define ECM1T       0x08
+#define ECM2S       0x10
+#define ECM2A       0x20
+#define ECM2F       0x40
+#define ECM2T       0x80
+#define ECM3S       0x100
+#define ECM3A       0x200
+#define ECM3F       0x400
+#define ECM3T       0x800
+#define ECM4S       0x1000
+#define ECM4A       0x2000
+#define ECM4F       0x4000
+#define ECM4T       0x8000
+#define ECM5S       0x10000
+#define ECM5A       0x20000
+#define ECM5F       0x40000
+#define ECM5T       0x80000
 #define ECMEMPTYS   0x100000
-#define ECMEMPTYA   0x200000    
-#define ECMEMPTYF   0x400000    
+#define ECMEMPTYA   0x200000
+#define ECMEMPTYF   0x400000
 #define ECMEMPTYT   0x800000
-#define ECMFRMS     0x1000000    
-#define ECMFRMA     0x2000000   
-#define ECMFRMF     0x4000000    
-#define ECMFRMT     0x8000000    
-#define ECMSPLS     0x10000000    
-#define ECMSPLA     0x20000000    
-#define ECMSPLF     0x40000000    
-#define ECMSPLT     0x80000000    
+#define ECMFRMS     0x1000000
+#define ECMFRMA     0x2000000
+#define ECMFRMF     0x4000000
+#define ECMFRMT     0x8000000
+#define ECMSPLS     0x10000000
+#define ECMSPLA     0x20000000
+#define ECMSPLF     0x40000000
+#define ECMSPLT     0x80000000
 
 #define IFFDISP         73  // 4byte string to display channel/digit data
 #define AUXDISP         74  // 4byte string to display channel/digit data
