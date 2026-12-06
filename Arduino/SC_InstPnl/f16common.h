@@ -99,15 +99,15 @@ Byte mismatch error, bytes sent does not match var datatype
 #define BUSNONESSENTIAL	0x08    // true if at least the non-essential bus is powered
 #define MAINGENON       0x10
 #define STBYGENON       0x20
+#define JETFUELSTARTER  0x40
 
 #define RELAYSTATES         3
 // bits for relays
 #define RLYWEIGHTONWHEELS  0x01   // true, if WOW
 #define RLYAUTOPILOT       0x02    
 #define RLYPARKINGBRAKE    0x04
-#define RLYJFSTARTER       0x08
-#define RLYFLTCTLBIT       0x10
-#define RLYSPEEDBRAKE      0x20
+#define RLYFLTCTLBIT       0x08
+#define RLYSPEEDBRAKE      0x10
 
 
 //#define MAXPOWER
@@ -288,12 +288,13 @@ Byte mismatch error, bytes sent does not match var datatype
 #define MODEACTIVE      0x200
 #define MODESTBY        0x400
 // HUD indexer
-#define IDXAOAABOVE     0x800
-#define IDXAOAON        0x1000
-#define IDXAOABELOW     0x2000
-#define IDXRDY          0x4000
-#define IDXARNWS        0x8000
-#define IDXDISC         0x10000
+#define IDXRDY          0x800
+#define IDXARNWS        0x1000
+#define IDXDISC         0x2000
+#define IDXAOAABOVE     0x4000
+#define IDXAOAON        0x8000
+#define IDXAOABELOW     0x10000
+
 // right eyebrows
 #define EBENGFIRE       0x20000
 #define EBENGINE        0x40000
@@ -305,6 +306,8 @@ Byte mismatch error, bytes sent does not match var datatype
 #define EBOXYLOW        0x1000000  // not sure, if this is in all block50/52s
 // CC
 #define MARKERBEACON    0x2000000
+#define TWPPOWER        0x4000000 // this will be used to light up the lower halves of the TWP buttons
+
 
 
 // REMEMBER TO LEAVE OUT 60 and 62 since those are the numbers for < and >
@@ -313,34 +316,34 @@ Byte mismatch error, bytes sent does not match var datatype
 
 #define LEFTCONSLIGHTS          65
 // 28 lightbits, one MM5451
-#define GEARLIGHT   0x01
-#define WNOSE       0x02
-#define WLEFT       0x04
-#define WRIGHT      0x08
+#define GEARLIGHT   0x1
+#define WNOSE       0x2
+#define WLEFT       0x4
+#define WRIGHT      0x8
 #define TWASEARCH   0x10
 #define TWAACT      0x20
 #define TWALOWALT   0x40
-#define TWASYSPWT   0x08
-#define JFSRUN      0x10
-#define EPURUN      0x20
-#define EPUHYD      0x40
-#define EPUAIR      0x80
-#define ELPMG       0x100
-#define ELMAINGEN   0x200
-#define ELSTDBYGEN  0x400
-#define ELEPUGEN    0x800
-#define ELEPUPMG    0x1000
-#define ELBATTFAIL  0x2000
-#define ELTOFLCS    0x4000
-#define ELFLCSRLY   0x8000
-#define AVTRRUN     0x10000
-#define AVTRCTVS    0x20000
-#define FLTCTLRUN   0x40000
-#define FLTCTLFAIL  0x80000
-#define TESTA       0x100000   
-#define TESTB       0x200000
-#define TESTC       0x400000
-#define TESTD       0x800000
+#define TWASYSPWT   0x80
+#define JFSRUN      0x100
+#define EPURUN      0x200
+#define EPUHYD      0x400
+#define EPUAIR      0x800
+#define ELPMG       0x1000
+#define ELMAINGEN   0x2000
+#define ELSTDBYGEN  0x4000
+#define ELEPUGEN    0x8000
+#define ELEPUPMG    0x10000
+#define ELBATTFAIL  0x20000
+#define ELTOFLCS    0x40000
+#define ELFLCSRLY   0x80000
+#define AVTRRUN     0x100000
+#define AVTRCTVS    0x200000
+#define FLTCTLRUN   0x400000
+#define FLTCTLFAIL  0x800000
+#define TESTA       0x1000000   
+#define TESTB       0x2000000
+#define TESTC       0x4000000
+#define TESTD       0x8000000
 
 // UHF data
 #define UHFCHAN         70
@@ -406,6 +409,7 @@ Byte mismatch error, bytes sent does not match var datatype
 #define ADIILSHORPOS      92
 #define ADIILSVERPOS      93
 #define ADISIDESLIP       94
+#define ADITURNRATE       95
 
 
 #define SIMVERSION          255  // at least available for BMS, let's see for DCS and MSFS
