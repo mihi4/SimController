@@ -116,7 +116,7 @@ unsigned long gap = 0;
 	#include "SC_Joystick.h"
 #endif
 #ifdef BUPADI
-	#include "SC_BackupADI.h"
+	#include "SC_backupADI.h"
 #endif
 #ifdef MIMAGSWITCH
 	#include "SC_Magswitch.h"
