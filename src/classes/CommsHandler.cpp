@@ -90,7 +90,7 @@ void CommsHandler::readFromPort()
             }
             else {
                 //serialPort->println("endmarker found");
-                if (escapeBytenum == (ndx - 1)) {  // was previous byte escaping byte?	
+                if (escapeBytenum == (ndx - 1)) {  // was previous byte escaping byte?
                   //serialPort->println("prev byte was escape, setting prev index to rb");
                     receivedBytes[escapeBytenum] = rb;
                 }
@@ -174,7 +174,7 @@ bool CommsHandler::parseSerialInput(std::vector<unsigned char>& datafields) {
         newData = false;
         return true;
     }
-
+    return false;
 }
 
 void CommsHandler::readSerial(std::vector<unsigned char>& datafields) {
