@@ -4,10 +4,10 @@
   //#define NANO        //uncomment this if this sketch will be loaded on an NANO
   //#define MICRO       //uncomment this if this sketch will be loaded on an MICRO
   //#define LEONARDO    //uncomment this if this sketch will be loaded on an LEONARDO
-  #define MEGA        //uncomment this if this sketch will be loaded on an MEGA
+  //#define MEGA        //uncomment this if this sketch will be loaded on an MEGA
   //#define DUE         //uncomment this if this sketch will be loaded on an DUE (connected via programming port)
   //#define DUE_NATIVE  //uncomment this if this sketch will be loaded on an DUE (connected via native port)
-  //#define ESP         //uncomment this if this sketch will be loaded on an ESP32 or ESP8622
+  #define ESP         //uncomment this if this sketch will be loaded on an ESP32 or ESP8622
 
 
  #ifdef DUE_NATIVE
@@ -37,7 +37,7 @@
   //#define SpeedBrake        //Enable display of the SpeedBrake indicator on an 128x64 OLED display (DEDunino)
   //#define FuelFlowIndicator //Enable display of the FuelFlow indicator on an 128x64 OLED display (DEDunino)
   //#define OLED_Compass      //Enable display of the wet compass on an 128x32 OLED display
-  //#define DED_PFL           //Enable display of DED or PFL on an 254x64 OLED display (DEDunino)
+  #define DED_PFL           //Enable display of DED or PFL on an 254x64 OLED display (DEDunino)
   //#define Switches          //use the arduino to read switch positions and send keyboard commands
   //#define MagSwitch         //enable magnetic held switches
   //#define ButtonMatrix      //use the arduino to read switch positions and send keyboard commands
@@ -71,17 +71,13 @@ f16var* vars[] = {
   ,  new f16varI(FUELAFT, MODSERVO, 3, 0, 0)
   ,  new f16varC(FUELTOTAL, MODMAX7219, 0, 0, 0)
   ,  new f16varL(CAUTIONPANELLIGHTS, MODMM5451, 0, 255, 0)
-  ,  new f16varS(PFDLINE1, MODDED, 255, 0, "                         " )
-  ,  new f16varS(PFDLINE2, MODDED, 255, 0, "                         " )
-  ,  new f16varS(PFDLINE3, MODDED, 255, 0, "                         " )
-  ,  new f16varS(PFDLINE4, MODDED, 255, 0, "                         " )
-  ,  new f16varS(PFDLINE5, MODDED, 255, 0, "                         " )
   ,  new f16varI(EPUFUEL, MODX27, 0, 0, 0)
   ,  new f16varI(CABINPRESS, MODX27, 1, 0, 0)
   ,  new f16varI(OILPRESS, MODX27VID, 0, 0, 0)
   ,  new f16varI(NOZZLEPOS, MODX27VID, 1, 0, 0)
   ,  new f16varI(RPM, MODX27VID, 2, 0, 0)
   ,  new f16varI(FTIT, MODX27VID, 3, 0, 0)
+  ,  new f16varS(DEDLINE1, MODDED, 0, 0, "                         " )
 };
 const char varCount = sizeof(vars)/sizeof(vars[0]);
 

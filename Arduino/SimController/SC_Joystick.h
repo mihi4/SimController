@@ -13,6 +13,7 @@
 void RotaryEncoderChanged(bool clockwise, int id);
 void sendButtonKlick(uint8_t button);
 
+// gobal vars
 bool debug = true; // set to false after testing/devoloping
 bool pulseMode = false;
 
@@ -20,11 +21,13 @@ bool pulseMode = false;
 *       Joystick config
 **************************************/
 
-#define JOYBUTTONS 64  // number of total joystick buttons
+#define JOYBUTTONS 96  // number of total joystick buttons
 #define JOYHATSWITCHES 0
 #define JOYHIDID 0x04
 
 #define BUTTONDELAY 5
+
+// #define DIRECT_INPUT  // uncomment, if any pins on the MC are directly connected to an input
 
 Joystick_ Joystick = Joystick_(JOYHIDID, JOYSTICK_TYPE_JOYSTICK, JOYBUTTONS, JOYHATSWITCHES, true, true, true, true, false, false, false, false, false, false, false);
 boolean joyButtons[JOYBUTTONS] = { 0 };
@@ -152,11 +155,11 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {RWRSTART, IM_BUTTON, 0}, // push button
       {NOTUSED, 0, 0}, // rwr rotary pos 1
       {NOTUSED, 0, 0}, // rwr rotary pos 2
-      {HSISTART, IM_BUTTON, 0}, // FIXXXME add HSI Rotaries and button here
-      {NOTUSED, 0, 0}, //
-      {NOTUSED, 0, 0}, //
-      {NOTUSED, 0, 0}, //
-      {NOTUSED, 0, 0} //
+      {HSISTART, IM_BUTTON, 0}, // MODE button on HSI
+      {NOTUSED, 0, 0}, // hsi hdg rot 1
+      {NOTUSED, 0, 0}, // hdg rot 2
+      {NOTUSED, 0, 0}, // crs hdg rot 1
+      {NOTUSED, 0, 0} //  crs rot 2
 
   },
   { ///////   LEyebrows  /////////
@@ -181,7 +184,7 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
 };
 
 /*************************************
-*       Rotaris on MCP config
+*       Rotaries on MCP config
 **************************************/
 
 #define ENCNUM 4 // number of encoders over 23017, 1 on RWR, 1 on INSTR, 1 on HSI
@@ -191,14 +194,15 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
 RotaryEncOverMCP rotaryEncoders[ENCNUM] = {
   RotaryEncOverMCP(&mcp0, 5, 6, &RotaryEncoderChanged, 0, false),
   RotaryEncOverMCP(&mcp1, 10, 11, &RotaryEncoderChanged, 1, false),
-  RotaryEncOverMCP(&mcp1, 13, 14, &RotaryEncoderChanged, 2, false) // FIXXXME those are dummy pins
-  RotaryEncOverMCP(&mcp1, 15, 16, &RotaryEncoderChanged, 3, false) // FIXXXME those are dummy pins
+  RotaryEncOverMCP(&mcp1, 13, 14, &RotaryEncoderChanged, 2, false),
+  RotaryEncOverMCP(&mcp1, 15, 16, &RotaryEncoderChanged, 3, false) 
 };
 
 uint8_t mcpRotaryButtons[ENCNUM][2] = {
     {INSTHEADINGBTN1, INSTHEADINGBTN2},
     {RWRROTBTN1, RWRROTBTN2},
-    {
+    {HSIHDG1, HSIHDG2},
+    {HSICRS1, HSICRS2}
 };
 
 
@@ -314,7 +318,6 @@ void updateJoystick() {
   for (int i=0; i<JOYBUTTONS; i++) {
     Joystick.setButton(i, joyButtons[i]);
   }
-
   Joystick.setXAxis(0);
   Joystick.setYAxis(0);
   Joystick.setZAxis(0);
@@ -396,50 +399,54 @@ void checkConfigSwitch() {
 
 
 /*************************************
-*       HSI config
+*     config for direct input buttons/rotaries 
 **************************************/
+#ifdef DIRECT_INPUT
 
-/*
-#define HSIPINNUM 5
-#define HSIMODEPIN 4
-byte hsiPins[HSIPINNUM]={HSIMODEPIN,5,6,7,8};
+  #define HSIPINNUM 5
+  #define HSIMODEPIN 4
+  byte hsiPins[HSIPINNUM]={HSIMODEPIN,5,6,7,8};
 
-Rotary rotHead = Rotary(5,6);
-Rotary rotCrs = Rotary(7,8);
+  Rotary rotHead = Rotary(5,6);
+  Rotary rotCrs = Rotary(7,8);
 
-void checkHSI() {
-    boolean inputValue = (!digitalRead(HSIMODEPIN));
-    joyButtons[HSISTART] = inputValue;
+  void checkHSI() {
+      boolean inputValue = (!digitalRead(HSIMODEPIN));
+      joyButtons[HSISTART] = inputValue;
 
-    unsigned char result = rotHead.process();
-    if (result) {
-        if (result == DIR_CW) {
-            pulseJoystickButton(HSISTART+1);
-            if (debug) Serial.println("one");
-        } else {
-            pulseJoystickButton(HSISTART+2);
-            if (debug) Serial.println("two");
-        }
-    }
-    result = rotCrs.process();
-    if (result) {
-        if (result == DIR_CW) {
-            pulseJoystickButton(HSISTART+3);
-            if (debug) Serial.println("three");
-        } else {
-            pulseJoystickButton(HSISTART+4);
-            if (debug) Serial.println("four");
-        }
-    }
-}
-*/
+      unsigned char result = rotHead.process();
+      if (result) {
+          if (result == DIR_CW) {
+              pulseJoystickButton(HSISTART+1);
+              if (debug) Serial.println("one");
+          } else {
+              pulseJoystickButton(HSISTART+2);
+              if (debug) Serial.println("two");
+          }
+      }
+      result = rotCrs.process();
+      if (result) {
+          if (result == DIR_CW) {
+              pulseJoystickButton(HSISTART+3);
+              if (debug) Serial.println("three");
+          } else {
+              pulseJoystickButton(HSISTART+4);
+              if (debug) Serial.println("four");
+          }
+      }
+  }
+
+#endif
 
 void setup_Joystick() {
-/* routine for direct HSI pins
+
+// routine for direct input pins
+#ifdef DIRECT_INPUT
   for (int i=0; i<5; i++) {
     pinMode(hsiPins[i], INPUT_PULLUP);
   }
-*/
+#endif
+
   // inititalize 23017s
   for (int i = 0; i<MCPNUM; i++) {
     mcps[i].begin(mcpAdresses[i]);

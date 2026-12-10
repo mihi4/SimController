@@ -102,7 +102,7 @@ boolean debugmode = false;
 char lastParsedVar;
 
 // only for debugging
-unsigned long time =0;
+unsigned long debugtime =0;
 unsigned long gap = 0;
 
 //////////////////////////////
@@ -387,18 +387,6 @@ void outputVars() {
 
 }
 
-void UpdateInput(bool all)
-{
-
-  #ifdef RotEncoder
-   CheckEncoder();            //check encoders and initiate commands if they were moved
-  #endif
-
-  #ifdef AltimeterX27
-	UpdateAltimeterKnob();
-  #endif
-
-}
 
 //////////////////////////////
 // setup and loop
@@ -426,7 +414,9 @@ void loop() {
   fastUpdate();
   if (varsChanged) outputVars();
   fastUpdate();
-  UpdateInput(false);
+  #ifdef MIJOYSTICK
+    updateJoystick();
+  #endif  
   delayMicroseconds(150);
 
 }
