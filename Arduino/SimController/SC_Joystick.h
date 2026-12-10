@@ -69,6 +69,10 @@ uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0 };
 
 #define HSISTART 0
 #define HSIBTNS 5
+#define HSIHDG1 (HSISTART+1)
+#define HSIHDG2 (HSISTART+2)
+#define HSICRS1 (HSISTART+3)
+#define HSICRS2 (HSISTART+4)
 
 #define INSTRSTART (HSISTART+HSIBTNS)
 #define INSTRBTNS 7
@@ -91,13 +95,11 @@ uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0 };
 
 
 
+// definitions of input type
 
-// not sure, if we're going to use those
-
-
-#define IM_MULTI    0
-#define IM_SINGLE   1
-#define IM_BUTTON   3
+#define IM_MULTI    0  // toggle switch (2- or 3-pos) that activates 2 or 3 different joystick buttons depending on position
+#define IM_SINGLE   1  // usually a rotary switch, where each input position is one specific joystick button
+#define IM_BUTTON   2  // push button, is "on" as long as it's pressed, even when "pulse" is selected
 
 typedef struct InputMapping
 {
@@ -147,10 +149,10 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {NOTUSED, IM_SINGLE, 0}, //
 
       // RWR
-      {RWRSTART,  IM_BUTTON, 0}, // push button
+      {RWRSTART, IM_BUTTON, 0}, // push button
       {NOTUSED, 0, 0}, // rwr rotary pos 1
       {NOTUSED, 0, 0}, // rwr rotary pos 2
-      {NOTUSED, 0, 0}, // FIXXXME add HSI Rotaries and button here
+      {HSISTART, IM_BUTTON, 0}, // FIXXXME add HSI Rotaries and button here
       {NOTUSED, 0, 0}, //
       {NOTUSED, 0, 0}, //
       {NOTUSED, 0, 0}, //
@@ -182,19 +184,21 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
 *       Rotaris on MCP config
 **************************************/
 
-#define ENCNUM 3 // number of encoders over 23017, 1 on RWR, 1 on INSTR, 1 on HSI
+#define ENCNUM 4 // number of encoders over 23017, 1 on RWR, 1 on INSTR, 1 on HSI
 
 /* Array of all rotary encoder and their pins and halfstep status*/
 
 RotaryEncOverMCP rotaryEncoders[ENCNUM] = {
   RotaryEncOverMCP(&mcp0, 5, 6, &RotaryEncoderChanged, 0, false),
   RotaryEncOverMCP(&mcp1, 10, 11, &RotaryEncoderChanged, 1, false),
-  RotaryEncOverMCP(&mcp1, 12, 13, &RotaryEncoderChanged, 2, false) // FIXXXME those are dummy pins
+  RotaryEncOverMCP(&mcp1, 13, 14, &RotaryEncoderChanged, 2, false) // FIXXXME those are dummy pins
+  RotaryEncOverMCP(&mcp1, 15, 16, &RotaryEncoderChanged, 3, false) // FIXXXME those are dummy pins
 };
 
 uint8_t mcpRotaryButtons[ENCNUM][2] = {
     {INSTHEADINGBTN1, INSTHEADINGBTN2},
-    {RWRROTBTN1, RWRROTBTN2}
+    {RWRROTBTN1, RWRROTBTN2},
+    {
 };
 
 
