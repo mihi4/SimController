@@ -11,66 +11,59 @@ valIndex: can be used as single bit value to change in a LED module... let's see
 Type: one of CHAR, INT, LONG, STRING
 */
 struct f16var {
-    unsigned char number;
-    unsigned char module;
-    unsigned char modIndex;
-    unsigned char valIndex;
-    //unsigned char type;
+    uint8_t number;
+    uint8_t module;
+    uint8_t modIndex;
+    uint8_t valIndex;
 
-	enum Type {
-		CHAR =    0,
-    INT =     1,
-    LONG =    2,
-    STRING =  3
-  } type;
+    enum Type {
+        CHAR   = 0,
+        INT    = 1,
+        LONG   = 2,
+        STRING = 3
+    } type;
 
-	 // Union for different data types
     union Value {
-      unsigned char valC;
-      unsigned int valI;
-      unsigned long valL;
-      String* valString;
-
+        uint8_t  valC;
+        uint16_t valI; // Garantiert 2 Bytes (wie beim Mega)
+        uint32_t valL; // Garantiert 4 Bytes
+        String*  valString;
     } value;
 
-    // constructor
-    f16var(unsigned char number, unsigned char module, unsigned char modIndex, unsigned char valIndex, Type type) : number(number), module(module), modIndex(modIndex), valIndex(valIndex), type(type) {  }
+    f16var(uint8_t number, uint8_t module, uint8_t modIndex, uint8_t valIndex, Type type)
+        : number(number), module(module), modIndex(modIndex), valIndex(valIndex), type(type) {}
 
-
+    virtual ~f16var() {} // Wichtig für sauberes Aufräumen von f16varS
 };
 
 struct f16varC : public f16var {
-//  unsigned char value;
-
-  f16varC(unsigned char number, unsigned char module, unsigned char modIndex, unsigned char valIndex, unsigned char value) : f16var(number, module, modIndex, valIndex, CHAR) {
-	  this->value.valC = value;
-	}
+    f16varC(uint8_t number, uint8_t module, uint8_t modIndex, uint8_t valIndex, uint8_t value)
+        : f16var(number, module, modIndex, valIndex, CHAR) {
+        this->value.valC = value;
+    }
 };
 
-struct f16varI : public f16var {  // using I as in integer for Short, since both are 2 bytes on arduino
-
-  f16varI(unsigned char number, unsigned char module, unsigned char modIndex, unsigned char valIndex, unsigned char value) : f16var(number, module, modIndex, valIndex, INT)  {
-
-	  this->value.valI = value;
-
-  }
+struct f16varI : public f16var {
+    f16varI(uint8_t number, uint8_t module, uint8_t modIndex, uint8_t valIndex, uint16_t value)
+        : f16var(number, module, modIndex, valIndex, INT) {
+        this->value.valI = value;
+    }
 };
 
 struct f16varL : public f16var {
-
-  f16varL(unsigned char number, unsigned char module, unsigned char modIndex, unsigned char valIndex, unsigned char value) : f16var(number, module, modIndex, valIndex, LONG) {
-	  this->value.valL = value;
-  }
+    f16varL(uint8_t number, uint8_t module, uint8_t modIndex, uint8_t valIndex, uint32_t value)
+        : f16var(number, module, modIndex, valIndex, LONG) {
+        this->value.valL = value;
+    }
 };
 
 struct f16varS : public f16var {
+    f16varS(uint8_t number, uint8_t module, uint8_t modIndex, uint8_t valIndex, const char* value)
+        : f16var(number, module, modIndex, valIndex, STRING) {
+        this->value.valString = new String(value);
+    }
 
-  f16varS(unsigned char number, unsigned char module, unsigned char modIndex, unsigned char valIndex, unsigned char value) : f16var(number, module, modIndex, valIndex, STRING) {
-	  this->value.valString = new String(value);
-  }
-
-      // Destructor
-    ~f16varS() {
+    ~f16varS() override {
         delete value.valString;
     }
 };
