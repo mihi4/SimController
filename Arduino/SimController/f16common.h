@@ -77,7 +77,8 @@ Byte mismatch error, bytes sent does not match var datatype
 #define MODFFI        72
 #define MODDED        79
 #define MODBUPADI    200  // own modules separate from BMSAIT start here
-#define MODMAGSWITCH 201  
+#define MODMAGSWITCH 201 
+#define MODSERVOI2C  202 
 
 #define FLOATMULT    100  // amount to multiply float value with to get smoother data
 
