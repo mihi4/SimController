@@ -163,9 +163,9 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
 
   },
   { ///////   LEyebrows  /////////
-    {MISCSTART, IM_BUTTON, 0},
-    {MISCSTART+1, IM_BUTTON, 0},
-    {MISCSTART+2, IM_BUTTON, 0},
+    {MISCSTART, IM_BUTTON, 0},  // Master Caution
+    {MISCSTART+1, IM_BUTTON, 0},  // F-ACKK
+    {MISCSTART+2, IM_BUTTON, 0},  // IFF
     {MISCSTART+3, IM_BUTTON, 0},
     {MISCSTART+4, IM_BUTTON, 0},
     /// MISC ///
