@@ -1,4 +1,4 @@
-  unsigned long longVal = 0;
+  unsigned long longVal = 0;   // don't use this include if values can be negative
   switch (vars[p]->type) {  
     case f16var::INT:  
         longVal = vars[p]->value.valI;  
