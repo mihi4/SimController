@@ -13,7 +13,7 @@
 /*
 #define LASTLEDPIN 33
 #define LAMPS_STARTINDEX 8  // First index of lamps in userconfig, ignore ELEC and PROBEHEAT
-#define LAMPCOUNT 30	// lamps to iterate through, exluding the 2 above 
+#define LAMPCOUNT 30	// lamps to iterate through, exluding the 2 above
 #define BUCINDEX 27   // index of BUC lamp, used to control the "-----" lamps 20250725, not needed anymore
 #define CPALLINDEX 39
 
@@ -25,11 +25,11 @@ unsigned long LEDTimer;
 bool allLightsOn = false; // will be set, if all 3 AllLightsOn bits are set to light up the whole panel
 
 MM5451 mm5451[]={
-    MM5451(18,19)
+    MM5451(4,5)
     //MM5451(6,7)
-}; // create instances of chip classes, parameters are CLK and DATA pin 
+}; // create instances of chip classes, parameters are CLK and DATA pin
 
-const byte mm5451anz = sizeof(mm5451)/sizeof(mm5451[0]); 
+const byte mm5451anz = sizeof(mm5451)/sizeof(mm5451[0]);
 /*
 void UpdateBlink()
 {
@@ -81,25 +81,26 @@ void SetupLED_MM5451()
 	if (debugmode) sendReadBackString("setup MM5451");
 	//for (byte i=0; i<1; i++) {
 		for (byte x=0; x<mm5451anz; x++) {
-			mm5451[x].lightAll();	
+			mm5451[x].lightAll();
 			//debugDatabits(x);
-		}	
-		delay(200);
-		for (byte x=0; x<mm5451anz; x++) {		
+		}
+		delay(300);
+		for (byte x=0; x<mm5451anz; x++) {
 			mm5451[x].clearAll();
 			//debugDatabits(x);
 		}
-		delay(200);
+		delay(300);
 	//}
 	for (byte x=0; x<mm5451anz; x++) {
         mm5451[x].lightAll();
-    }	
+    }
     delay(500);
 	for (byte x=0; x<mm5451anz; x++) {
         mm5451[x].clearAll();
 		//debugDatabits(x);
-	}		
-  
+	}
+
+  /*
   int p=7;
   for (int i=0; i<33;i++) {
     LED_On(vars[p]->modIndex, i);
@@ -112,7 +113,7 @@ void SetupLED_MM5451()
     mm5451[(vars[p]->modIndex)].outputDataBits();
     delay(100);
   }
-
+  */
 }
 
 void debugTime(int x) {
@@ -123,31 +124,31 @@ void debugTime(int x) {
 
 
 void UpdateLED_MM5451(byte p)
-{    
+{
   if (checkBit(vars[0]->value.valC, SIMTESTLIGHTS ) ) // all light on bit is set
   //if ((datenfeld[CPALLINDEX].wert[0]=='T') || (datenfeld[CPALLINDEX].wert[0]=='1'))
   {
 	  mm5451[0].lightAll();  // we can assume here's only one MM5451 included for the CP
 	  return;
   }
- 
+
   #include "dataConversion.h"
- 
+
  /*  sprintf(rbMsg, "MM incoming val %lu", longVal);
   sendReadBackString(rbMsg);  */
-  
+
   char bitNum = 0;
-  switch (vars[p]->type) {  
-    case f16var::INT:          
+  switch (vars[p]->type) {
+    case f16var::INT:
         bitNum = 16;
-        break;  
-    case f16var::CHAR:  
+        break;
+    case f16var::CHAR:
         bitNum = 8;
-        break;      
-    case f16var::LONG:  
+        break;
+    case f16var::LONG:
         bitNum = 32;
-        break;  
-  } 
+        break;
+  }
   if (vars[p]->valIndex == 255) { // use full varvalue to set output bits
     for (int i=0; i<bitNum; i++) {  // maximum is 4byte long (32bit) as value to send
       int j=i;
@@ -158,9 +159,9 @@ void UpdateLED_MM5451(byte p)
       if (bitRead(longVal, i)) LED_On(vars[p]->modIndex, j); else LED_Off(vars[p]->modIndex, j);
     }
   } else {
-    if (longVal) LED_On(vars[p]->modIndex, vars[p]->valIndex); else LED_Off(vars[p]->modIndex, vars[p]->valIndex); 
+    if (longVal) LED_On(vars[p]->modIndex, vars[p]->valIndex); else LED_Off(vars[p]->modIndex, vars[p]->valIndex);
   }
-  
+
   if (debugmode) debugDatabits(vars[p]->modIndex);
-  mm5451[(vars[p]->modIndex)].outputDataBits();  // let MM5451 chip send out all LED data bits 
+  mm5451[(vars[p]->modIndex)].outputDataBits();  // let MM5451 chip send out all LED data bits
 }
