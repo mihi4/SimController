@@ -25,15 +25,15 @@ unsigned long forceUpdate=0;
 StepperdataVID stepperdataVID[] =
 {
   //  {PIN Step PIN Dir}     arc    inverted   last
-    { {    18,      19   },   315*12 ,  true,     0   },  // example OILPress
-    { {    16,      17   },   315*12-900 ,  true,     0   },  // nozzlepos
-    { {    9,      8   },   315*12 ,  true,     0   },  // RPM
-    { {    4,      3   },   315*12 ,  true,     0   }  //FTIT
+    { {    48,     47   },   315*12 ,  true,     0   },  // OILPress
+    { {    39,     40   },   315*12 ,  true,     0   },  // nozzlepos
+    { {    41,     41   },   315*12 ,  true,     0   },  // RPM
+    { {    1,      2   },   315*12 ,  true,     0   }  //FTIT
 };
 
 const int STEPPERZAHLVID = sizeof(stepperdataVID)/sizeof(stepperdataVID[0]);
 
-#define RSTPIN   6   // !!!!!!!! Set this to the correct pin on the ax1201728sg
+#define RSTPIN   38   // !!!!!!!! Set this to the correct pin on the ax1201728sg
 
 SwitecX12 stepperVID[STEPPERZAHLVID]=                //make sure that the number of calls in this table matches the number of steppers in the list above
 {
