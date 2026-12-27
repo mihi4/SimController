@@ -4,7 +4,8 @@
   //#define NANO        //uncomment this if this sketch will be loaded on an NANO
   //#define MICRO       //uncomment this if this sketch will be loaded on an MICRO
   //#define LEONARDO    //uncomment this if this sketch will be loaded on an LEONARDO
-  #define MEGA        //uncomment this if this sketch will be loaded on an MEGA
+  #include "f16common.h"
+#define MEGA        //uncomment this if this sketch will be loaded on an MEGA
   //#define DUE         //uncomment this if this sketch will be loaded on an DUE (connected via programming port)
   //#define DUE_NATIVE  //uncomment this if this sketch will be loaded on an DUE (connected via native port)
   //#define ESP         //uncomment this if this sketch will be loaded on an ESP32 or ESP8622
@@ -61,16 +62,24 @@ int scNameSize = sizeof(scName)/sizeof(scName[0]);
 */
 f16var* vars[] = {
     new f16varC(SIMSTATES, MODNONE, 0, 0, 0)
-  ,  new f16varC(POWERSTATES, MODNONE, 0, 0, 0)   // First 2 should always be configured in every module  
-  ,  new f16varS(DEDLINE1, MODDED, 255, 0, "                         " )
-  ,  new f16varS(DEDLINE2, MODDED, 255, 0, "                         " )
-  ,  new f16varS(DEDLINE3, MODDED, 255, 0, "                         " )
-  ,  new f16varS(DEDLINE4, MODDED, 255, 0, "                         " )
-  ,  new f16varS(DEDLINE5, MODDED, 255, 0, "                         " )
-  ,  new f16varI(OILPRESS, MODX27VID, 0, 0, 0)
-  ,  new f16varI(NOZZLEPOS, MODX27VID, 1, 0, 0)
-  ,  new f16varI(RPM, MODX27VID, 2, 0, 0)
-  ,  new f16varI(FTIT, MODX27VID, 3, 0, 0)
+  , new f16varC(POWERSTATES, MODNONE, 0, 0, 0)   // First 2 should always be configured in every module
+  , new f16varC(RELAYSTATES, MODMAGSWITCH, 0, 0, 0)
+  , new f16varS(DEDLINE1, MODDED, 255, 0, "                         " )
+  , new f16varS(DEDLINE2, MODDED, 255, 0, "                         " )
+  , new f16varS(DEDLINE3, MODDED, 255, 0, "                         " )
+  , new f16varS(DEDLINE4, MODDED, 255, 0, "                         " )
+  , new f16varS(DEDLINE5, MODDED, 255, 0, "                         " )
+  , new f16varI(FUELFLOW, MODFFI, 0, 0, 0)          // FIXXXME check for module parameters
+  , new f16varI(OILPRESS, MODX27VID, 0, 0, 0)
+  , new f16varI(NOZZLEPOS, MODX27VID, 1, 0, 0)
+  , new f16varI(RPM, MODX27VID, 2, 0, 0)
+  , new f16varI(FTIT, MODX27VID, 3, 0, 0)
+  , new f16varL(INSTPANELLIGHTS, MM5451, 0, 0, 0)   // FIXXXME check for module parameters
+  , new f16varI(ADIPITCH, MODBUPADI, 0, 0, 0)           // FIXXXME - module name
+  , new f16varI(ADIPITCH, MODBUPADI, 0, 0, 0)           // FIXXXME - module name
+  , new f16varI(INSTRUMENTBITS, MODNONE, 0, 0, 0)   // FIXXXME - i2c servomodule implementation, flags for vvi/aoa and backupADI
+  , new f16varI(VVIVAL, MODNONE, 0, 0, 0)           // FIXXXME - i2c servomodule implementation
+  , new f16varI(AOAVAL, MODNONE, 0, 0, 0)           // FIXXXME - i2c servomodule implementation
 };
 const char varCount = sizeof(vars)/sizeof(vars[0]);
 
