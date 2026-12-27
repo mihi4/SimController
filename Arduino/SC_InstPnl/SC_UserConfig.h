@@ -74,7 +74,7 @@ f16var* vars[] = {
   , new f16varI(NOZZLEPOS, MODX27VID, 1, 0, 0)
   , new f16varI(RPM, MODX27VID, 2, 0, 0)
   , new f16varI(FTIT, MODX27VID, 3, 0, 0)
-  , new f16varL(INSTPANELLIGHTS, MM5451, 0, 0, 0)   // FIXXXME check for module parameters
+  , new f16varL(INSTPANELLIGHTS, MODMM5451, 0, 0, 0)   // FIXXXME check for module parameters
   , new f16varI(ADIPITCH, MODBUPADI, 0, 0, 0)           // FIXXXME - module name
   , new f16varI(ADIPITCH, MODBUPADI, 0, 0, 0)           // FIXXXME - module name
   , new f16varI(INSTRUMENTBITS, MODNONE, 0, 0, 0)   // FIXXXME - i2c servomodule implementation, flags for vvi/aoa and backupADI
