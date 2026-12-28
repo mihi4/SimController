@@ -4,11 +4,10 @@
   //#define NANO        //uncomment this if this sketch will be loaded on an NANO
   //#define MICRO       //uncomment this if this sketch will be loaded on an MICRO
   //#define LEONARDO    //uncomment this if this sketch will be loaded on an LEONARDO
-  #include "f16common.h"
-#define MEGA        //uncomment this if this sketch will be loaded on an MEGA
+  //#define MEGA        //uncomment this if this sketch will be loaded on an MEGA
   //#define DUE         //uncomment this if this sketch will be loaded on an DUE (connected via programming port)
   //#define DUE_NATIVE  //uncomment this if this sketch will be loaded on an DUE (connected via native port)
-  //#define ESP         //uncomment this if this sketch will be loaded on an ESP32 or ESP8622
+  #define ESP         //uncomment this if this sketch will be loaded on an ESP32 or ESP8622
 
 
  #ifdef DUE_NATIVE
@@ -48,7 +47,10 @@
   //#define NewDevice         //placeholder. Use this line to activate your own code to drive other, specific hardware
   //#define BUPRadio          //activate special procedures to drive the Backup Radio Panel
   //#define CMDS              //activate special procedures to drive the CMDS Panel
-
+  #define MIJOYSTICK        // use my IOController part for it
+  #define BUPADI
+  //#define MIMAGSWITCH       // implementation of giovannis DIY magSwitch solution
+  
 //BASIC SETTINGS
 #define BAUDRATE 115200 // 57600 //    115200       // serial connection speed
 
