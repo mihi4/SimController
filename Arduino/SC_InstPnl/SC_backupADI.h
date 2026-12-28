@@ -1,4 +1,4 @@
-// DCS F-16 - Standby Attitude Indicator (SAI) display
+// F-16 - Standby Attitude Indicator (SAI) display
 // in use: ESP32S3 chipset and round 1.28 inch GC9A01 SPI display
 
 // SAI pitch trim -> potentiometer still tbd during physical design
@@ -196,7 +196,16 @@ void setupBackupADI() {
 
 // ---------- Main Loop (if possible, keep emty) ----------
 void UpdateBackupADI(byte p) {
-  
-}
-// ---------- END of Main Loop ----------
 
+
+
+    if (vars[p]->number == ADIPITCH) {
+        
+    }
+    if (vars[p]->number == ADIROLL) {
+        
+    }
+    if (vars[p]->number == INSTRUMENTBITS) {
+        
+    }
+}
