@@ -4,12 +4,15 @@
 
 #include <U8g2lib.h>
 #include "FalconFFIFont.h"   //load font
+#include "f16common.h"
 
 /// Declare screen object
   // make sure to find the correct constructor here
-  #if defined(DUE) || defined(DUE_NATIVE) || defined(MEGA)
+  #if defined(DUE) || defined(DUE_NATIVE) || defined(MEGA) || defined(ESP)
     //arduino board with enough memory will use the unbuffered mode
-    U8G2_SSD1306_128X64_NONAME_F_4W_SW_SPI DisplayFFI(U8G2_R0, 2/*clock (D0) */, 3/*data (D1) */, 6/*cs*/,5/*dc*/, 4/*reset*/); 
+// FIXXXME set correct pin numbers
+    U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI DisplayFFI(U8G2_R0, 6/*cs*/,5/*dc*/, 4/*reset*/); 
+    
   #else
     //arduino board with low memory will have to use the buffered mode
     U8G2_SSD1306_128X64_NONAME_1_4W_SW_SPI DisplayFFI(U8G2_R0, 2/*clock (D0) */, 3/*data (D1) */, 6/*cs*/,5/*dc*/, 4/*reset*/);
@@ -35,7 +38,7 @@
 
 ///Options
   
-#if defined(MEGA) || defined(DUE) || defined(DUE_NATIVE)
+#if defined(MEGA) || defined(DUE) || defined(DUE_NATIVE) || defined(ESP)
   #define REALFFI
   // #define BEZEL
 #endif
@@ -63,6 +66,7 @@
 
 // Global Variable required
 char FuelFlow[5];
+unsigned long lastInput = 0;
 
 // Some x,y positions are fixed throughout the running of the main loop. They never change.
 // So, why not just calculate them once, store them into variables, and re-use these?
@@ -171,7 +175,7 @@ void SetupFFI()
 }
 
 
-void UpdateFFI(byte x) 
+void UpdateFFI(byte p) 
 {
   if ((millis()-lastInput)>10000) //if no data was recieved within 10 seconds, shut down display
   {
@@ -183,11 +187,14 @@ void UpdateFFI(byte x)
     }
   }
 
-  if (datenfeld[0].wert[0]=='T')
+  #include "dataConversion.h"
+  
+  if ( (vars[0]->value.valC) & SIMPLANEFLYING)
   {
-    for (byte c=0;c<4;c++)
+    /* for (byte c=0;c<4;c++)
      {FuelFlow[c]=datenfeld[x].wert[c];} //display FF value only if player is in 3D
-    FuelFlow[4]='0';
+     FuelFlow[4]='0'; */
+    sprintf(FuelFlow, "%05d", longVal);
   }
   else
   {
