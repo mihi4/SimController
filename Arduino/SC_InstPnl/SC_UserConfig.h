@@ -22,7 +22,7 @@
   //#define LED               //drive LEDs
   //#define LEDMatrix         //drive LED Matrix using a MAX7219 controller
   //#define LCD               //drive LCD display
-  //#define LED_MM5451
+  #define LED_MM5451
   //#define SSegMAX7219       //drive 7-Segment displays via MAX7219 controller
   //#define SSegTM1637        //drive 7-Segment displays via TM1367 controller
   //#define SLx2016           //drive 4-digit 5x7 dotmatrix modules
@@ -38,7 +38,7 @@
   //#define SpeedBrake        //Enable display of the SpeedBrake indicator on an 128x64 OLED display (DEDunino)
   //#define FuelFlowIndicator //Enable display of the FuelFlow indicator on an 128x64 OLED display (DEDunino)
   //#define OLED_Compass      //Enable display of the wet compass on an 128x32 OLED display
-  #define DED_PFL           //Enable display of DED or PFL on an 254x64 OLED display (DEDunino)
+  //#define DED_PFL           //Enable display of DED or PFL on an 254x64 OLED display (DEDunino)
   //#define Switches          //use the arduino to read switch positions and send keyboard commands
   //#define MagSwitch         //enable magnetic held switches
   //#define ButtonMatrix      //use the arduino to read switch positions and send keyboard commands
@@ -74,7 +74,7 @@ f16var* vars[] = {
   , new f16varI(NOZZLEPOS, MODX27VID, 1, 0, 0)
   , new f16varI(RPM, MODX27VID, 2, 0, 0)
   , new f16varI(FTIT, MODX27VID, 3, 0, 0)
-  , new f16varL(INSTPANELLIGHTS, MODMM5451, 0, 0, 0)   // FIXXXME check for module parameters
+  , new f16varL(INSTPANELLIGHTS, MODMM5451, 0, 255, 0)   
   , new f16varI(ADIPITCH, MODBUPADI, 0, 0, 0)           // FIXXXME - module name
   , new f16varI(ADIPITCH, MODBUPADI, 0, 0, 0)           // FIXXXME - module name
   , new f16varI(INSTRUMENTBITS, MODNONE, 0, 0, 0)   // FIXXXME - i2c servomodule implementation, flags for vvi/aoa and backupADI
