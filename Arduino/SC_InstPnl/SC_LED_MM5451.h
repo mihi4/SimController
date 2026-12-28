@@ -1,11 +1,11 @@
 // settings and functions to drive LEDs through an MM5451 LED driver chip
 
 // var.modIndex defines the MM5451 device (in an array)
-// var.valIndex sets the pin of a single LED
+// var.valIndex sets the pin of a single LED, if set to 255, use all bits of value
 
 ///////////////////////////////////////////////////
 //
-// RIGHT AUX VERSION FOR CAUTION PANEL
+// CENTER CONSOLE VERSION 
 //
 //////////////////////////////////////////////////
 
