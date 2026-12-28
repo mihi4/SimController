@@ -79,7 +79,8 @@ void debugDatabits(byte x) {  // x = number of mm5451anz
 void SetupLED_MM5451()
 {
 	if (debugmode) sendReadBackString("setup MM5451");
-	//for (byte i=0; i<1; i++) {
+	/* 
+	 for (byte i=0; i<1; i++) {
 		for (byte x=0; x<mm5451anz; x++) {
 			mm5451[x].lightAll();
 			//debugDatabits(x);
@@ -90,7 +91,8 @@ void SetupLED_MM5451()
 			//debugDatabits(x);
 		}
 		delay(300);
-	//}
+	}
+	*/
 	for (byte x=0; x<mm5451anz; x++) {
         mm5451[x].lightAll();
     }
@@ -149,14 +151,25 @@ void UpdateLED_MM5451(byte p)
         bitNum = 32;
         break;
   }
+  
   if (vars[p]->valIndex == 255) { // use full varvalue to set output bits
-    for (int i=0; i<bitNum; i++) {  // maximum is 4byte long (32bit) as value to send
-      int j=i;
-      //only for CautionPanel, it's is soldered strange, first 16 (0-15) pins are regular, but 2nd 16 leds start at pin 17, not 16
-      if (i >=16) j=i+1;  // remove this line if not used with caution panel
+    for (int i=0; i<26; i++) {  // just run until MARKERBEACON
+      int j=i;  // offset to account for different bit/led position numbers 
+      
+      if (i > 2) j=i+1;  // led pin 3 = TF-FAIL lower
+      if (i > 13) j=i+3; // led pins 14, 15 = TF-FAIL side 
 
       // if ( (longVal >> (i)) && 1) LED_On(vars[p]->modIndex, i); else LED_Off(vars[p]->modIndex, i);
       if (bitRead(longVal, i)) LED_On(vars[p]->modIndex, j); else LED_Off(vars[p]->modIndex, j);
+    }
+    if (bitRead(longVal, 25)) {
+        for (int ledPos=29; ledPos<34; ledPos++) {
+            LED_On(vars[p]->modIndex, ledPos);
+        }
+    } else {
+        for (int ledPos=29; ledPos<34; ledPos++) {
+            LED_Off(vars[p]->modIndex, ledPos);
+        }
     }
   } else {
     if (longVal) LED_On(vars[p]->modIndex, vars[p]->valIndex); else LED_Off(vars[p]->modIndex, vars[p]->valIndex);
