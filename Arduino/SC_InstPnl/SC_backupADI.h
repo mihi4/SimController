@@ -40,6 +40,7 @@
   const int pwmLedChannelTFT = 0;	// PWM Channel 1
   int brightness = 100;			// startup brightness value
 
+  bool lastFlagBit = 0;
 
 // ---------- FUNCTIONS declaration ----------
 
@@ -158,8 +159,13 @@ DcsBios::RotaryEncoder saiPitchTrim("SAI_PITCH_TRIM", "+3200", "-3200", pitchTri
 DcsBios::Switch2Pos saiCage("SAI_CAGE", sadiCage);
 */
 // --- show the SAI OFF flag
-void onSaiOffFlagChange(unsigned int newValue) {
+/*void onSaiOffFlagChange(unsigned int newValue) {
   SaiWarningFlag = map(newValue, 0, 65535, -25, 0); // set warning flag: ON (0° = 65535); OFF (-25° = 0)
+  createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
+  plotGauge(SaiBank, SaiWarningFlag);
+  }*/
+void onSaiOffFlagChange(bool newValue) {
+  SaiWarningFlag = map(newValue, 0, 1, -25, 0); // set warning flag: ON (0° = 65535); OFF (-25° = 0)
   createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
   plotGauge(SaiBank, SaiWarningFlag);
 }
@@ -206,6 +212,10 @@ void UpdateBackupADI(byte p) {
         
     }
     if (vars[p]->number == INSTRUMENTBITS) {
-        
+        bool newFlagBit = (vars[p]->value.valI & INSTBUPADIOFFFLAG);
+        if (newFlagBit != lastFlagBit) {
+            onSaiOffFlagChange(newFlagBit);
+            lastFlagBit = newFlagBit;
+        }
     }
 }
