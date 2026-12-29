@@ -203,7 +203,7 @@ void setupBackupADI() {
 
 // ---------- Main Loop (if possible, keep emty) ----------
 void UpdateBackupADI(byte p) {
-
+    // FIXXXME - make sure to adapt the incoming values in the map commands to real world vals
     if (vars[p]->number == ADIPITCH) {
         SaiPitch = map(vars[p]->value.valI, 0, 65535, 850, 4);
         updateGauge();
