@@ -121,9 +121,14 @@ void plotGauge(int16_t SaiBank, int16_t SaiWarningFlag){
   gaugeBack.pushSprite(0 , 0);
 }
 
+void updateGauge() {
+    createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
+    plotGauge(SaiBank, SaiWarningFlag);
+}
 
 
 
+/*  should work without the original functions and new updateGauge
 // ---------- DCS.BIOS stuff here ----------
 // --- SAI Bank -> rotating the band left / right
 void onSaiBankChange(unsigned int newValue) {
@@ -131,7 +136,7 @@ void onSaiBankChange(unsigned int newValue) {
   createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
   plotGauge(SaiBank, SaiWarningFlag);
 }
-// DcsBios::IntegerBuffer saiBankBuffer(0x44b0, 0xffff, 0, onSaiBankChange);
+
 
 
 // --- SAI Pitch -> moving the band up / down
@@ -152,23 +157,19 @@ void onSaiPitchTrimChange(unsigned int newValue) {
 }
 // DcsBios::IntegerBuffer saiPitchTrimBuffer(0x446c, 0xffff, 0, onSaiPitchTrimChange);
 
-/*/ --- input for the SAI pitch adjustment (adjust aircraft reference symbol)
+// --- input for the SAI pitch adjustment (adjust aircraft reference symbol)
 DcsBios::RotaryEncoder saiPitchTrim("SAI_PITCH_TRIM", "+3200", "-3200", pitchTrimA, pitchTrimB);
 
 // --- input for the SAI cage knob (pull to cage)
 DcsBios::Switch2Pos saiCage("SAI_CAGE", sadiCage);
-*/
+
 // --- show the SAI OFF flag
-/*void onSaiOffFlagChange(unsigned int newValue) {
+void onSaiOffFlagChange(unsigned int newValue) {
   SaiWarningFlag = map(newValue, 0, 65535, -25, 0); // set warning flag: ON (0° = 65535); OFF (-25° = 0)
   createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
   plotGauge(SaiBank, SaiWarningFlag);
-  }*/
-void onSaiOffFlagChange(bool newValue) {
-  SaiWarningFlag = map(newValue, 0, 1, -25, 0); // set warning flag: ON (0° = 65535); OFF (-25° = 0)
-  createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
-  plotGauge(SaiBank, SaiWarningFlag);
 }
+*/
 // DcsBios::IntegerBuffer saiOffFlagBuffer(0x44b2, 0xffff, 0, onSaiOffFlagChange);
 
 
@@ -203,18 +204,19 @@ void setupBackupADI() {
 // ---------- Main Loop (if possible, keep emty) ----------
 void UpdateBackupADI(byte p) {
 
-
-
     if (vars[p]->number == ADIPITCH) {
-        
+        SaiPitch = map(vars[p]->value.valI, 0, 65535, 850, 4);
+        updateGauge();
     }
     if (vars[p]->number == ADIROLL) {
-        
+        SaiBank = map(vars[p]->value.valI, 0, 65535, 180, -180); // bank angle from -180 to +180 degrees
+        updateGauge();
     }
     if (vars[p]->number == INSTRUMENTBITS) {
         bool newFlagBit = (vars[p]->value.valI & INSTBUPADIOFFFLAG);
         if (newFlagBit != lastFlagBit) {
-            onSaiOffFlagChange(newFlagBit);
+            SaiWarningFlag = map(newFlagBit, 0, 1, -25, 0);
+            updateGauge();
             lastFlagBit = newFlagBit;
         }
     }
