@@ -58,8 +58,8 @@ Adafruit_MCP23017 mcps[MCPNUM] = { mcp0, mcp1, mcp2 };
 byte mcpAdresses[MCPNUM] = {0, 1, 2 };
 
 // status of mcp registers
-uint16_t registerMcpCurrent[MCPNUM] = { 0, 0, 0 };
-uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0 };
+uint16_t registerMcpCurrent[MCPNUM] = { 0, 0, 0, 0};
+uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0, 0};
 
 
 /*******************************************
@@ -88,13 +88,14 @@ uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0 };
 #define TWPSTART (FUELQTYSTART+FUELQTYBTNS)
 #define TWPBTNS 6
 
-#define RWRSTART (TWPSTART+TWPBTNS)
+#define MISCSTART (TWPSTART+TWPBTNS)
+#define MISCBTNS 11
+
+#define RWRSTART (MISCSTART+MISCBTNS)
 #define RWRBTNS 3
 #define RWRROTBTN1 (RWRSTART+1)  // Joystickbuttons for INT rotary
 #define RWRROTBTN2 (RWRSTART+2)
 
-#define MISCSTART (RWRSTART+RWRBTNS)
-#define MISCBTNS 11
 
 
 
@@ -147,19 +148,21 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {TWPSTART+2, IM_BUTTON, 0}, //
       {TWPSTART+3, IM_BUTTON, 0}, //
       {TWPSTART+4, IM_BUTTON, 0}, //
-      {NOTUSED, 0, 0}, //
+      {TWPSTART+5, IM_BUTTON, 0},
       {NOTUSED, 0, 0}, //
       {NOTUSED, IM_SINGLE, 0}, //
 
-      // RWR
-      {RWRSTART, IM_BUTTON, 0}, // push button
-      {NOTUSED, 0, 0}, // rwr rotary pos 1
-      {NOTUSED, 0, 0}, // rwr rotary pos 2
+      // HSI
       {HSISTART, IM_BUTTON, 0}, // MODE button on HSI
       {NOTUSED, 0, 0}, // hsi hdg rot 1
       {NOTUSED, 0, 0}, // hdg rot 2
       {NOTUSED, 0, 0}, // crs hdg rot 1
       {NOTUSED, 0, 0} //  crs rot 2
+      // RWR
+      {RWRSTART, IM_BUTTON, 0}, // push button
+      {NOTUSED, 0, 0}, // rwr rotary pos 1
+      {NOTUSED, 0, 0}, // rwr rotary pos 2
+      
 
   },
   { ///////   LEyebrows  /////////
