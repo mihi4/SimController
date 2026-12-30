@@ -251,7 +251,7 @@ int main(int argc, char* argv[])
             if (!prevData.isSameAs(data)) {  // only send data if anything has changed                 
                 /*std::bitset<32> y(data.cautionPanelLights);
                 sprintf_s(buf, "CP: 0x%8x bits: ", data.cautionPanelLights); */
-                std::cout << "flow: " << data.fuelFlow << std::endl;
+                //std::cout << "roll: " << data.adiRoll << " - pitch: " << data.adiPitch << std::endl;
                 cHandler.updateControllers(&data, &prevData);
 
 

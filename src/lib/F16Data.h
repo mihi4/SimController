@@ -185,8 +185,8 @@ public:
 	std::string cmdsChaffStr = "    ";
 	std::string cmdsFlareStr = "    ";
 	
-	int adiPitch = 0;
-	int adiRoll = 0;
+	int adiPitch = 0; // -9000 - +9000
+	int adiRoll = 0; // -18000 - +18000
 	int adiIlsHorPos = 0;
 	int adiIlsVerPos = 0;
 	int adiSideslip = 0;
