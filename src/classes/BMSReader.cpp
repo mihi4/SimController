@@ -338,7 +338,7 @@ void BMSReader::readF16Data(F16Data* data) {
     data->altThousands = std::to_string((int)(data->altitude / 100));
 
     // FIXXXME adi values have to adapt
-    data->adiPitch = flightData->pitch * 57.2958 * FLOATMULT; // rad2degree FLOATMULT;
+    data->adiPitch = flightData->pitch * 57.2958 * FLOATMULT; // rad2degree * FLOATMULT;
     data->adiRoll = flightData->roll * 57.2958 * FLOATMULT; // 
     data->adiIlsHorPos = flightData->AdiIlsHorPos * FLOATMULT;
     data->adiIlsVerPos = flightData->AdiIlsVerPos * FLOATMULT;
