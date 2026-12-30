@@ -9,7 +9,7 @@
 // Easily to remember names for the bitmaps in use
   #define BAND SAI_band		// whole SAI scale
   #define BANK_B SAI_bank_b	// bank indication (black stripe bottom of the scale)
-  #define BANK_T SAI_bank_t	// bank indication (blue stripe top of the scale) 
+  #define BANK_T SAI_bank_t	// bank indication (blue stripe top of the scale)
   #define WING SAI_wing		// indication of the horizontal bar (aircraft symbol)
   #define FLAG SAI_flag		// OFF flag
 
@@ -17,7 +17,7 @@
 #define pitchTrimA 37
 #define pitchTrimB 36
 #define sadiCage 35
-*/ 
+*/
 
 // Definition of the instrument Layers (Sprites)
   TFT_eSPI tft=TFT_eSPI();
@@ -56,7 +56,7 @@ void createGauge(){
 void createBand(int16_t SaiPitch){
   band.setColorDepth(16);
   band.deleteSprite();
-  band.createSprite(240, 170); 
+  band.createSprite(240, 170);
   band.setPivot(120, 85);
   band.fillSprite(TFT_BLACK);
   band.pushImage(20, -SaiPitch, 200, 1012, BAND);
@@ -65,7 +65,7 @@ void createBand(int16_t SaiPitch){
 void createBank_B(){
   bank_b.setColorDepth(16);
   bank_b.deleteSprite();
-  bank_b.createSprite(240, 35); 
+  bank_b.createSprite(240, 35);
   bank_b.setPivot(120, -85);
   bank_b.pushImage(0, 0, 240, 35, BANK_B);
 }
@@ -73,7 +73,7 @@ void createBank_B(){
 void createBank_T(){
   bank_t.setColorDepth(16);
   bank_t.deleteSprite();
-  bank_t.createSprite(240, 35); 
+  bank_t.createSprite(240, 35);
   bank_t.setPivot(120, 120);
   bank_t.pushImage(0, 0, 240, 35, BANK_T);
 }
@@ -81,7 +81,7 @@ void createBank_T(){
 void createWing(int16_t SaiPitchAdj){
   wing.setColorDepth(16);
   wing.deleteSprite();
-  wing.createSprite(240, 30); 
+  wing.createSprite(240, 30);
   wing.setPivot(120, SaiPitchAdj - 110);
   wing.fillSprite(TFT_TRANSPARENT);
   wing.pushImage(0, 0, 240, 30, WING);
@@ -109,7 +109,7 @@ void createBitmaps(int16_t SaiPitch, int16_t SaiPitchAdj, int16_t SaiWarningFlag
 }
 
 void plotGauge(int16_t SaiBank, int16_t SaiWarningFlag){
-  
+
   bank_b.pushRotated(&gaugeBack, SaiBank);
   bank_t.pushRotated(&gaugeBack, SaiBank);
   band.pushRotated(&gaugeBack, SaiBank);
@@ -151,7 +151,7 @@ void onSaiPitchChange(unsigned int newValue) {
 
 // --- SAI pitch adjustment -> moving the wing up / down
 void onSaiPitchTrimChange(unsigned int newValue) {
-  SaiPitchAdj = map(newValue, 0, 65535, 75, 155); // 120 (tft center) - 5 (midpoint) = 115 -> 115 + 40 (bitmap height) and 115 - 40 (bitmap height) 
+  SaiPitchAdj = map(newValue, 0, 65535, 75, 155); // 120 (tft center) - 5 (midpoint) = 115 -> 115 + 40 (bitmap height) and 115 - 40 (bitmap height)
   createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
   plotGauge(SaiBank, SaiWarningFlag);
 }
@@ -183,7 +183,7 @@ void onSaiOffFlagChange(unsigned int newValue) {
 
 
 void setupBackupADI() {
-    
+
 // setup the display
   tft.init();
   tft.setRotation(0);
@@ -198,18 +198,18 @@ void setupBackupADI() {
 // setup of graphics (bitmaps) and initiate the master functions (no need to call them within the LOOP-section)
   createBitmaps(SaiPitch, SaiPitchAdj, SaiWarningFlag);
   plotGauge(SaiBank, SaiWarningFlag);
-  
+
 }
 
 // ---------- Main Loop (if possible, keep emty) ----------
 void UpdateBackupADI(byte p) {
     // FIXXXME - make sure to adapt the incoming values in the map commands to real world vals
     if (vars[p]->number == ADIPITCH) {
-        SaiPitch = map(vars[p]->value.valI, 0, 65535, 850, 4);
+        SaiPitch = map(vars[p]->value.valI, -9000, 9000, 850, 4);
         updateGauge();
     }
     if (vars[p]->number == ADIROLL) {
-        SaiBank = map(vars[p]->value.valI, 0, 65535, 180, -180); // bank angle from -180 to +180 degrees
+        SaiBank = map(vars[p]->value.valI, -18000, 18000, 180, -180); // bank angle from -180 to +180 degrees
         updateGauge();
     }
     if (vars[p]->number == INSTRUMENTBITS) {
