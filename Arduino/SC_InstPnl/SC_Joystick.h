@@ -149,8 +149,8 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {TWPSTART+3, IM_BUTTON, 0}, //
       {TWPSTART+4, IM_BUTTON, 0}, //
       {TWPSTART+5, IM_BUTTON, 0},
+      {RWRSTART, IM_BUTTON, 0}, // RWR push button
       {NOTUSED, 0, 0}, //
-      {NOTUSED, IM_SINGLE, 0}, //
 
       // HSI
       {HSISTART, IM_BUTTON, 0}, // MODE button on HSI
@@ -159,10 +159,10 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {NOTUSED, 0, 0}, // crs hdg rot 1
       {NOTUSED, 0, 0} //  crs rot 2
       // RWR
-      {RWRSTART, IM_BUTTON, 0}, // push button
       {NOTUSED, 0, 0}, // rwr rotary pos 1
       {NOTUSED, 0, 0}, // rwr rotary pos 2
-      
+      {NOTUSED, 0, 0}
+
 
   },
   { ///////   LEyebrows  /////////
@@ -198,7 +198,7 @@ RotaryEncOverMCP rotaryEncoders[ENCNUM] = {
   RotaryEncOverMCP(&mcp0, 5, 6, &RotaryEncoderChanged, 0, false),
   RotaryEncOverMCP(&mcp1, 10, 11, &RotaryEncoderChanged, 1, false),
   RotaryEncOverMCP(&mcp1, 13, 14, &RotaryEncoderChanged, 2, false),
-  RotaryEncOverMCP(&mcp1, 15, 16, &RotaryEncoderChanged, 3, false) 
+  RotaryEncOverMCP(&mcp1, 15, 16, &RotaryEncoderChanged, 3, false)
 };
 
 uint8_t mcpRotaryButtons[ENCNUM][2] = {
@@ -402,7 +402,7 @@ void checkConfigSwitch() {
 
 
 /*************************************
-*     config for direct input buttons/rotaries 
+*     config for direct input buttons/rotaries
 **************************************/
 #ifdef DIRECT_INPUT
 
