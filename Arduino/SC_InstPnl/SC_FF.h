@@ -11,7 +11,7 @@
   #if defined(DUE) || defined(DUE_NATIVE) || defined(MEGA) || defined(ESP)
     //arduino board with enough memory will use the unbuffered mode
 // FIXXXME set correct pin numbers
-    U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI DisplayFFI(U8G2_R0, 6/*cs*/,5/*dc*/, 4/*reset*/); 
+    U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI DisplayFFI(U8G2_R0, /* cs=*/ 6, /* dc=*/ 7, /* reset=*/ U8X8_PIN_NONE); 
     
   #else
     //arduino board with low memory will have to use the buffered mode
@@ -31,9 +31,9 @@
 ///Layout settings
                                                           //Rotation: U8G2_R0  U8G2_R1  U8G2_R2  U8G2_R3
                                                           //           (0°)    (90°CW)  (180°)   (270°CW) 
-  #define FF_OFFSETX 0         //increase this to move CLOSED graphic     right     down     left      up
+  #define FF_OFFSETX 0        //increase this to move CLOSED graphic     right     down     left      up
                                //decrease this to move CLOSED graphic     left      up       right    down  
-  #define FF_OFFSETY 0         //increase this to move CLOSED graphic     down     right     up       left
+  #define FF_OFFSETY 10         //increase this to move CLOSED graphic     down     right     up       left
                                //decrease this to move CLOSED graphic      up      left      down     right 
 
 ///Options
@@ -147,19 +147,20 @@ const unsigned short FF_POS_Y = FFI_SCREEN_H_MID + FF_OFFSETY;
 
 void ClearDisplayFFI()
 {
-  DisplayFFI.firstPage();
-  do {  } while ( DisplayFFI.nextPage() );
+  DisplayFFI.clearBuffer();
+    DisplayFFI.sendBuffer();
 }
 
 void SetupFFI() 
 {
   DisplayFFI.begin();
+  DisplayFFI.setBusClock(10000000);
   //  ffDisp.disableCursor(); //disable cursor, enable cursore use: enableCursor();
   DisplayFFI.setFont(ffFont);
   DisplayFFI.setFontPosCenter();
   
   /// Begin Picture loop ///
-  DisplayFFI.firstPage();
+ /* DisplayFFI.firstPage();
   do 
   {
     #ifdef BEZEL
@@ -171,12 +172,20 @@ void SetupFFI()
       
   } while ( DisplayFFI.nextPage() );
   /// End Picture loop ///
+*/
+
+ DisplayFFI.clearBuffer();
+ DisplayFFI.setCursor(FF_POS_X_1 + 5, FFI_SCREEN_H_MID + FF_OFFSETY);
+ DisplayFFI.print("00000");
+// selectSoftwareSPI();
+ DisplayFFI.sendBuffer();
   lastInput=millis();  // make sure the initial screen shows for 10 seconds
 }
 
 
 void UpdateFFI(byte p) 
 {
+  /* this would keep the display off since lastInput never gets set new - implement something else
   if ((millis()-lastInput)>10000) //if no data was recieved within 10 seconds, shut down display
   {
     if (!debugmode) //display remains on in testmode
@@ -186,30 +195,24 @@ void UpdateFFI(byte p)
       return;
     }
   }
+  */
 
   #include "dataConversion.h"
   
-  if ( (vars[0]->value.valC) & SIMPLANEFLYING)
+  if (!((vars[0]->value.valC) & SIMPLANEFLYING))
   {
-    /* for (byte c=0;c<4;c++)
-     {FuelFlow[c]=datenfeld[x].wert[c];} //display FF value only if player is in 3D
-     FuelFlow[4]='0'; */
-    sprintf(FuelFlow, "%05d", longVal);
-  }
-  else
-  {
-    DisplayFFI.firstPage();
-    do 
-    {
-      DisplayFFI.setCursor(FF_POS_X_1, FFI_SCREEN_H_MID + FF_OFFSETY);
-      DisplayFFI.print("00000");
-      #ifdef BEZEL
-          drawBezel();
-      #endif
-    } while ( DisplayFFI.nextPage() );
+    SERIALCOM.println("not in 3D");
+
+    DisplayFFI.clearBuffer();
+    DisplayFFI.setCursor(FF_POS_X_1 + 5, FFI_SCREEN_H_MID + FF_OFFSETY);
+    DisplayFFI.print("00000");
+//    selectSoftwareSPI();
+    DisplayFFI.sendBuffer();
     return;
   }
-    
+
+  sprintf(FuelFlow, "%05d", longVal);
+  //SERIALCOM.println("calculating...");
   // get the actual fuelflow from the flightdata
   char FFtt = FuelFlow[0];
   char FFt = FuelFlow[1];
@@ -318,11 +321,12 @@ void UpdateFFI(byte p)
   // use tens digit to calculate the vertical offset for animation (tens and singles are always 0 on the gauge)
   short offset = short((FuelFlow[3] - '0') * FF_CHAR_H / 10); 
 
-  
   /// Begin Picture loop ///
-  DisplayFFI.firstPage();
-  do 
-  {
+  
+    //DisplayFFI.firstPage();
+  DisplayFFI.clearBuffer();
+  //do 
+  //{
     #ifdef REALFFI
       // Draw FFtt
       if (FFttRollOver) { // if rolling over - Animate
@@ -386,7 +390,9 @@ void UpdateFFI(byte p)
     #ifdef BEZEL
         drawBezel();
     #endif
-  } while ( DisplayFFI.nextPage() );
+  //} while ( DisplayFFI.nextPage() );
+//   selectSoftwareSPI();
+   DisplayFFI.sendBuffer();
     /// End Picture loop ///
 
 }
