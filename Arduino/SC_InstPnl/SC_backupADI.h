@@ -20,13 +20,25 @@
 */
 
 // Definition of the instrument Layers (Sprites)
-  TFT_eSPI tft=TFT_eSPI();
+/*  TFT_eSPI tft=TFT_eSPI();
   TFT_eSprite gaugeBack = TFT_eSprite(&tft);
   TFT_eSprite band = TFT_eSprite(&tft);
   TFT_eSprite bank_b = TFT_eSprite(&tft);
   TFT_eSprite bank_t = TFT_eSprite(&tft);
   TFT_eSprite wing = TFT_eSprite(&tft);
   TFT_eSprite flag = TFT_eSprite(&tft);
+*/ 
+
+  TFT_eSPI tft=TFT_eSPI();
+    TFT_eSprite gaugeBack = TFT_eSprite(&tft); // 240x240 Finales Bild
+    TFT_eSprite horizon   = TFT_eSprite(&tft); // 240x240 Kombiniert: Band + Bank_B + Bank_T
+    TFT_eSprite wing      = TFT_eSprite(&tft); // 240x30  Flugzeugsymbol
+    TFT_eSprite flag      = TFT_eSprite(&tft); // 62x80   OFF-Flagge
+
+
+bool adiDirty = true;
+bool pitchDirty = true;
+unsigned long lastAdiDraw = 0;
 
 // Startup values to center the SAI display
   int16_t  SaiPitch = 421;  // set SAI band to center: 1012(bitmap height) - 170(Sprite height) = 842 -> 842 / 2 = 421 px (y-direction)
@@ -42,60 +54,49 @@
 
   bool lastFlagBit = 0;
 
-// ---------- FUNCTIONS declaration ----------
+void updateHorizonSprite() {
+  horizon.fillSprite(TFT_BLACK);
+  // 1. Pitch-Band in die Mitte (y = 35 bis 205)
+  horizon.pushImage(20, 35 - SaiPitch, 200, 1012, BAND);
+  // 2. Oberen und unteren Bank-Streifen direkt darüber/darunter starr mit einzeichnen
+  horizon.pushImage(0, 0,   240, 35, BANK_T);
+  horizon.pushImage(0, 205, 240, 35, BANK_B);
+}
 
-
-
-// ---------- EINMALIGE INITIALISIERUNG IN SETUP ----------
 void initSpritesOnce() {
-  // 1. Hintergrund-Canvas (240x240)
+  // Sprites zwingend im schnellen internen DRAM halten (nicht im langsamen PSRAM!)
+  gaugeBack.setAttribute(PSRAM_ENABLE, false);
+  horizon.setAttribute(PSRAM_ENABLE, false);
+  wing.setAttribute(PSRAM_ENABLE, false);
+  flag.setAttribute(PSRAM_ENABLE, false);
+
   gaugeBack.setColorDepth(16);
   gaugeBack.createSprite(240, 240);
   gaugeBack.setPivot(120, 120);
 
-  // 2. Pitch-Band (240x170)
-  band.setColorDepth(16);
-  band.createSprite(240, 170);
-  band.setPivot(120, 85);
-  band.fillSprite(TFT_BLACK);
-  band.pushImage(20, -SaiPitch, 200, 1012, BAND);
+  horizon.setColorDepth(16);
+  horizon.createSprite(240, 240);
+  horizon.setPivot(120, 120);
+  updateHorizonSprite();
 
-  // 3. Bank-Streifen Unten (statisch!)
-  bank_b.setColorDepth(16);
-  bank_b.createSprite(240, 35);
-  bank_b.setPivot(120, -85);
-  bank_b.pushImage(0, 0, 240, 35, BANK_B);
-
-  // 4. Bank-Streifen Oben (statisch!)
-  bank_t.setColorDepth(16);
-  bank_t.createSprite(240, 35);
-  bank_t.setPivot(120, 120);
-  bank_t.pushImage(0, 0, 240, 35, BANK_T);
-
-  // 5. Flugzeug-Symbol / Wing (statisch!)
   wing.setColorDepth(16);
   wing.createSprite(240, 30);
-  wing.setPivot(120, SaiPitchAdj - 110);
-  wing.fillSprite(TFT_TRANSPARENT);
   wing.pushImage(0, 0, 240, 30, WING);
 
-  // 6. OFF-Flagge (statisch!)
   flag.setColorDepth(16);
   flag.createSprite(62, 80);
   flag.setPivot(0, 80);
-  flag.fillSprite(0x0000);
   flag.pushImage(0, 0, 62, 80, FLAG);
 }
 
-// ---------- SCHNELLES ZEICHNEN IM LOOP ----------
 void plotGauge() {
   gaugeBack.fillSprite(TFT_BLACK);
-  gaugeBack.setPivot(120, 120);
 
-  bank_b.pushRotated(&gaugeBack, SaiBank);
-  bank_t.pushRotated(&gaugeBack, SaiBank);
-  band.pushRotated(&gaugeBack, SaiBank);
-  wing.pushRotated(&gaugeBack, 0, 0x0000);
+  // NUR NOCH EINE einzige Rotation für den gesamten Horizont!
+  horizon.pushRotated(&gaugeBack, SaiBank);
+
+  // Wing ohne teure 0°-Rotation direkt kopieren (Y-Position angepasst an SaiPitchAdj)
+  wing.pushToSprite(&gaugeBack, 0, 110 - (SaiPitchAdj - 110), 0x0000);
 
   if (SaiWarningFlag > -20) {
     gaugeBack.setPivot(0, 125);
@@ -109,13 +110,25 @@ void plotGauge() {
 }
 
 void updateGauge(bool pitchChanged) {
-  // Nur wenn sich der Pitch geändert hat, das Band neu positionieren
   if (pitchChanged) {
-    band.fillSprite(TFT_BLACK);
-    band.pushImage(20, -SaiPitch, 200, 1012, BAND);
+    updateHorizonSprite();
   }
   plotGauge();
 }
+
+
+void ServiceBackupADI() {
+  if (adiDirty && (millis() - lastAdiDraw >= 30)) { // max. ~33 FPS
+    lastAdiDraw = millis();
+    adiDirty = false;
+    if (pitchDirty) {
+      pitchDirty = false;
+      updateHorizonSprite();
+    }
+    plotGauge();
+  }
+}
+
 
 void setupBackupADI() {
   tft.init();
@@ -132,14 +145,15 @@ void UpdateBackupADI(byte p) {
     int16_t newPitch = map(vars[p]->value.valI, 0, 65535, 850, 4);
     if (newPitch != SaiPitch) {
       SaiPitch = newPitch;
-      updateGauge(true);
+      pitchDirty = true;
+      adiDirty = true;
     }
   } 
   else if (vars[p]->number == ADIROLL) {
     int16_t newBank = map(vars[p]->value.valI, 0, 65535, 180, -180);
     if (newBank != SaiBank) {
       SaiBank = newBank;
-      updateGauge(false);
+      adiDirty = true;
     }
   } 
   else if (vars[p]->number == INSTRUMENTBITS) {
@@ -147,8 +161,10 @@ void UpdateBackupADI(byte p) {
     if (newFlagBit != lastFlagBit) {
       SaiWarningFlag = map(newFlagBit, 0, 1, -25, 0);
       lastFlagBit = newFlagBit;
-      updateGauge(false);
+      adiDirty = true;
     }
   }
+
+   ServiceBackupADI();
 }
 
