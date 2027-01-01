@@ -11,33 +11,33 @@
   #if defined(DUE) || defined(DUE_NATIVE) || defined(MEGA) || defined(ESP)
     //arduino board with enough memory will use the unbuffered mode
 // FIXXXME set correct pin numbers
-    U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI DisplayFFI(U8G2_R0, /* cs=*/ 6, /* dc=*/ 7, /* reset=*/ U8X8_PIN_NONE); 
-    
+    U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI DisplayFFI(U8G2_R0, /* cs=*/ 6, /* dc=*/ 7, /* reset=*/ U8X8_PIN_NONE);
+
   #else
     //arduino board with low memory will have to use the buffered mode
     U8G2_SSD1306_128X64_NONAME_1_4W_SW_SPI DisplayFFI(U8G2_R0, 2/*clock (D0) */, 3/*data (D1) */, 6/*cs*/,5/*dc*/, 4/*reset*/);
   #endif
-  
+
   // Change these display sizes if needed
   #define FFI_SCREEN_W 128
   #define FFI_SCREEN_H 64
 
 /// Font settings
 #define ffFont FalconFFI // Main font used for actual digits indicating current fuel flow
-#define FF_CHAR_W 20  // - Define Character width 
+#define FF_CHAR_W 20  // - Define Character width
 #define FF_CHAR_H 30  // - Define Character height
 
 
 ///Layout settings
                                                           //Rotation: U8G2_R0  U8G2_R1  U8G2_R2  U8G2_R3
-                                                          //           (0°)    (90°CW)  (180°)   (270°CW) 
+                                                          //           (0°)    (90°CW)  (180°)   (270°CW)
   #define FF_OFFSETX 0        //increase this to move CLOSED graphic     right     down     left      up
-                               //decrease this to move CLOSED graphic     left      up       right    down  
+                               //decrease this to move CLOSED graphic     left      up       right    down
   #define FF_OFFSETY 10         //increase this to move CLOSED graphic     down     right     up       left
-                               //decrease this to move CLOSED graphic      up      left      down     right 
+                               //decrease this to move CLOSED graphic      up      left      down     right
 
 ///Options
-  
+
 #if defined(MEGA) || defined(DUE) || defined(DUE_NATIVE) || defined(ESP)
   #define REALFFI
   // #define BEZEL
@@ -53,7 +53,7 @@
   // - Define Character horizontal and vertical offset, based on trial and error, not math
   #define BEZEL_FF_OFFSETX 14 // in this case this is not used as an offset, but as a left and right indent for both "FUEL" and "FLOW"!
   #define BEZEL_FF_OFFSETY 0
-  
+
   // FONT DEFINITIONS - "PPH"-text in bezel
   // - Define Character width and height
   #define BEZEL_PPH_CHAR_W 6
@@ -96,14 +96,14 @@ const unsigned short FF_POS_Y = FFI_SCREEN_H_MID + FF_OFFSETY;
 
 #ifdef BEZEL
   // FUEL-position X and Y not needed, these are constants already. No need to spend more memory on putting them in new variables
-  
+
   // FLOW-position X. Y-position already is a constant, so no need to re-calculate
   const unsigned short FLOW_POS_X = FFI_SCREEN_W - BEZEL_FF_OFFSETX/2 - uint8_t(BEZEL_FF_CHAR_W * 4);
-  
+
   // PPH-position X and Y
   const unsigned short PPH_POS_X = uint8_t(FFI_SCREEN_W_MID - ((BEZEL_PPH_CHAR_W * 3) / 2)) + BEZEL_PPH_H_CONST + 1;
   const unsigned short PPH_POS_Y = FFI_SCREEN_H - BEZEL_PPH_V_CONST - BEZEL_PPH_CHAR_H + 1;
-  
+
   // X,Y, Width and height of the PPH wiper box
   //const unsigned short WIPE_BOX_X = FFI_SCREEN_W_MID - uint8_t((BEZEL_PPH_CHAR_W * 3) / 2);
   const unsigned short WIPE_BOX_X = 0;
@@ -151,17 +151,17 @@ void ClearDisplayFFI()
     DisplayFFI.sendBuffer();
 }
 
-void SetupFFI() 
+void SetupFFI()
 {
   DisplayFFI.begin();
   DisplayFFI.setBusClock(10000000);
   //  ffDisp.disableCursor(); //disable cursor, enable cursore use: enableCursor();
   DisplayFFI.setFont(ffFont);
   DisplayFFI.setFontPosCenter();
-  
+
   /// Begin Picture loop ///
  /* DisplayFFI.firstPage();
-  do 
+  do
   {
     #ifdef BEZEL
       drawBezel(); // Moved all this bezel stuff into a function to prevent us from needing to change everything twice
@@ -169,7 +169,7 @@ void SetupFFI()
 
     // I've centered this in the same fashion as the "PPH"
     DisplayFFI.drawStr(FF_POS_X_1, FF_POS_Y, "00000");
-      
+
   } while ( DisplayFFI.nextPage() );
   /// End Picture loop ///
 */
@@ -183,7 +183,7 @@ void SetupFFI()
 }
 
 
-void UpdateFFI(byte p) 
+void UpdateFFI(byte p)
 {
   /* this would keep the display off since lastInput never gets set new - implement something else
   if ((millis()-lastInput)>10000) //if no data was recieved within 10 seconds, shut down display
@@ -198,10 +198,10 @@ void UpdateFFI(byte p)
   */
 
   #include "dataConversion.h"
-  
+
   if (!((vars[0]->value.valC) & SIMPLANEFLYING))
   {
-    SERIALCOM.println("not in 3D");
+    //SERIALCOM.println("not in 3D");
 
     DisplayFFI.clearBuffer();
     DisplayFFI.setCursor(FF_POS_X_1 + 5, FFI_SCREEN_H_MID + FF_OFFSETY);
@@ -221,33 +221,33 @@ void UpdateFFI(byte p)
   // Now for the animation:
   //Find the previous digit.
   char FFhPrev;
-  if (FFh == 48)  
+  if (FFh == 48)
   {
     FFhPrev = 57; //if FFh=0, the prev value is 9
-  } 
-  else 
+  }
+  else
   {
     FFhPrev = FFh - 1; //otherwise subtract one from FFh
   }
-  
+
   //Find the next digit.
   char FFhNext;
-  if (FFh == 57) 
-  { 
+  if (FFh == 57)
+  {
     FFhNext = 48; //if it's a 9 then next is 0
-  } 
-  else 
+  }
+  else
   {
     FFhNext = FFh + 1; //otherwise add one to FFh
   }
-  
+
   //Find the next but one digit.
   char FFhTwoOver;
-  if (FFhNext == 57) 
+  if (FFhNext == 57)
   {
     FFhTwoOver = 48; //if FFhNext=9, the next but one value is 0
-  } 
-  else 
+  }
+  else
   {
     FFhTwoOver = FFhNext + 1; //otherwise add one to FFhNext
   }
@@ -262,20 +262,20 @@ void UpdateFFI(byte p)
   char FFtNext;
   char FFtPrev;
 
-  if (FFt == 48) 
+  if (FFt == 48)
   {
     FFtPrev = 57; //if FFt=0, the prev value is 9
-  } 
-  else 
+  }
+  else
   {
     FFtPrev = FFt - 1; //otherwise subtract one from FFt
   }
 
-  if (FFt == 57)  
-  { 
+  if (FFt == 57)
+  {
     FFtNext = 48;   //if it's a 9 then next is 0
-  }  
-  else 
+  }
+  else
   {
     FFtNext = FFt + 1; //otherwise add one to FFt
   }
@@ -284,31 +284,31 @@ void UpdateFFI(byte p)
   char FFttNext;
   char FFttPrev;
 
-  if (FFtt == 57) 
-  { 
+  if (FFtt == 57)
+  {
     FFttNext = 48;  //if it's a 9 then next is 0
-  } 
-  else 
+  }
+  else
   {
     FFttNext = FFtt + 1; //otherwise add one to FFtt
   }
-  
-  if (FFtt == 48) 
-  {
-    FFttPrev = 47; 
-    FFtt = 47;
-  } 
-  else if (FFtt == 49) 
+
+  if (FFtt == 48)
   {
     FFttPrev = 47;
-  } 
-  else 
+    FFtt = 47;
+  }
+  else if (FFtt == 49)
+  {
+    FFttPrev = 47;
+  }
+  else
   {
     FFttPrev = FFtt - 1;
   }
 
   if (FFh == 57)  //If FFh is ASCII 9 we are at roll over (up or down doesn't matter)
-  { 
+  {
     RollOverFlags |= 0x01; //if FFh is 9 I'm going up
     // find above and below values
     if (FFt == 57)  // if FFt is 9 and rolling over the FFt is rolling over
@@ -319,13 +319,13 @@ void UpdateFFI(byte p)
 #endif
 
   // use tens digit to calculate the vertical offset for animation (tens and singles are always 0 on the gauge)
-  short offset = short((FuelFlow[3] - '0') * FF_CHAR_H / 10); 
+  short offset = short((FuelFlow[3] - '0') * FF_CHAR_H / 10);
 
   /// Begin Picture loop ///
-  
+
     //DisplayFFI.firstPage();
   DisplayFFI.clearBuffer();
-  //do 
+  //do
   //{
     #ifdef REALFFI
       // Draw FFtt
@@ -353,9 +353,9 @@ void UpdateFFI(byte p)
         DisplayFFI.print(FFt);
         DisplayFFI.setCursor(FF_POS_X_2, FFI_SCREEN_H_MID + short(((FF_CHAR_H + 1) * 1)) + offset + FF_OFFSETY);
         DisplayFFI.print(FFtPrev);
-      } 
+      }
       else  //FFtRollOver is false - draw normal digits
-      { 
+      {
         DisplayFFI.setCursor(FF_POS_X_2, FFI_SCREEN_H_MID + short(((FF_CHAR_H + 1) * -1)) + FF_OFFSETY);
         DisplayFFI.print(FFtNext);
         DisplayFFI.setCursor(FF_POS_X_2, FFI_SCREEN_H_MID + short(((FF_CHAR_H + 1) * 0)) + FF_OFFSETY);

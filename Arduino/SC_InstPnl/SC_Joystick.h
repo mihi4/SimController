@@ -58,8 +58,8 @@ Adafruit_MCP23017 mcps[MCPNUM] = { mcp0, mcp1, mcp2 };
 byte mcpAdresses[MCPNUM] = {0, 1, 2 };
 
 // status of mcp registers
-uint16_t registerMcpCurrent[MCPNUM] = { 0, 0, 0, 0};
-uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0, 0};
+uint16_t registerMcpCurrent[MCPNUM] = { 0, 0, 0};
+uint16_t registerMcpPrevious[MCPNUM] = { 0, 0, 0};
 
 
 /*******************************************
@@ -157,7 +157,7 @@ const InputMapping allMappings[MCPNUM][MCPINPUTS] = {
       {NOTUSED, 0, 0}, // hsi hdg rot 1
       {NOTUSED, 0, 0}, // hdg rot 2
       {NOTUSED, 0, 0}, // crs hdg rot 1
-      {NOTUSED, 0, 0} //  crs rot 2
+      {NOTUSED, 0, 0}, //  crs rot 2
       // RWR
       {NOTUSED, 0, 0}, // rwr rotary pos 1
       {NOTUSED, 0, 0}, // rwr rotary pos 2

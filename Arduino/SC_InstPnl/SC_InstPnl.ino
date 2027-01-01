@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <SPI.h>
 #include "f16common.h"
 
 /*
@@ -98,6 +99,20 @@ char lastParsedVar;
 unsigned long debugtime =0;
 unsigned long gap = 0;
 
+
+//////////////////////////////
+//   Parameter for displays
+//////////////////////////////
+// Common Reset-Pin for displays
+#define COMMON_RST 14
+
+// Bus 2 Pins for U8g2 (Hardware-SPI)
+#define OLED_CLK   17
+#define OLED_MOSI  18
+
+#define CS_GC9A01   10
+#define CS_FFI      6
+#define CS_DED      15
 //////////////////////////////
 //        includes
 //////////////////////////////
@@ -390,6 +405,33 @@ void setup() {
 	SERIALCOM.begin(BAUDRATE);
 	while (!SERIALCOM) {}
 	SERIALCOM.println("Simcontroller starting");
+
+	// 1. Alle CS-Pins sofort auf HIGH (alle Displays inaktiv)
+  pinMode(10, OUTPUT); digitalWrite(10, HIGH); // GC9A01 CS
+  pinMode(6,  OUTPUT); digitalWrite(6,  HIGH); // SH1106 CS
+  pinMode(15, OUTPUT); digitalWrite(15, HIGH); // SSD1322 CS
+
+  // 2. Gemeinsamer Hardware-Reset für alle 3 Displays gleichzeitig
+  pinMode(COMMON_RST, OUTPUT);
+  digitalWrite(COMMON_RST, HIGH);
+  delay(10);
+  digitalWrite(COMMON_RST, LOW);
+  delay(20);
+  digitalWrite(COMMON_RST, HIGH);
+  delay(50);
+
+
+    // 2. Gemeinsamer Hardware-Reset für alle 3 Displays gleichzeitig
+    pinMode(COMMON_RST, OUTPUT);
+    digitalWrite(COMMON_RST, HIGH);
+    delay(10);
+    digitalWrite(COMMON_RST, LOW);
+    delay(20);
+    digitalWrite(COMMON_RST, HIGH);
+    delay(50);
+
+    // 3. Hardware-SPI Bus 2 (FSPI) auf Pins 17 (CLK) und 18 (MOSI) legen
+    SPI.begin(OLED_CLK, -1, OLED_MOSI, -1);
 
 	setupModules();
 

@@ -3,7 +3,6 @@
 
 // SAI pitch trim -> potentiometer still tbd during physical design
 #include <TFT_eSPI.h>	// Library has to be adjusted for the display driver and resolution in use !!!
-#include <SPI.h>
 #include "SAI_graphics_8bit.h"	// self made bitmaps for the SAI: ColorDepth 16bit
 
 // Easily to remember names for the bitmaps in use
@@ -27,7 +26,7 @@
   TFT_eSprite bank_t = TFT_eSprite(&tft);
   TFT_eSprite wing = TFT_eSprite(&tft);
   TFT_eSprite flag = TFT_eSprite(&tft);
-*/ 
+*/
 
   TFT_eSPI tft=TFT_eSPI();
     TFT_eSprite gaugeBack = TFT_eSprite(&tft); // 240x240 Finales Bild
@@ -148,14 +147,14 @@ void UpdateBackupADI(byte p) {
       pitchDirty = true;
       adiDirty = true;
     }
-  } 
+  }
   else if (vars[p]->number == ADIROLL) {
     int16_t newBank = map(vars[p]->value.valI, 0, 65535, 180, -180);
     if (newBank != SaiBank) {
       SaiBank = newBank;
       adiDirty = true;
     }
-  } 
+  }
   else if (vars[p]->number == INSTRUMENTBITS) {
     bool newFlagBit = (vars[p]->value.valI & INSTBUPADIOFFFLAG);
     if (newFlagBit != lastFlagBit) {
@@ -167,4 +166,3 @@ void UpdateBackupADI(byte p) {
 
    ServiceBackupADI();
 }
-
