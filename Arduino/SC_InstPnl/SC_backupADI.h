@@ -4,7 +4,7 @@
 // SAI pitch trim -> potentiometer still tbd during physical design
 #include <TFT_eSPI.h>	// Library has to be adjusted for the display driver and resolution in use !!!
 #include <SPI.h>
-#include "SAI_graphics.h"	// self made bitmaps for the SAI: ColorDepth 16bit
+#include "SAI_graphics_8bit.h"	// self made bitmaps for the SAI: ColorDepth 16bit
 
 // Easily to remember names for the bitmaps in use
   #define BAND SAI_band		// whole SAI scale
@@ -57,10 +57,10 @@ unsigned long lastAdiDraw = 0;
 void updateHorizonSprite() {
   horizon.fillSprite(TFT_BLACK);
   // 1. Pitch-Band in die Mitte (y = 35 bis 205)
-  horizon.pushImage(20, 35 - SaiPitch, 200, 1012, BAND);
+  horizon.pushImage(20, 35 - SaiPitch, 200, 1012, (uint16_t*)BAND, 8);
   // 2. Oberen und unteren Bank-Streifen direkt darüber/darunter starr mit einzeichnen
-  horizon.pushImage(0, 0,   240, 35, BANK_T);
-  horizon.pushImage(0, 205, 240, 35, BANK_B);
+  horizon.pushImage(0, 0,   240, 35, (uint16_t*)BANK_T, 8);
+  horizon.pushImage(0, 205, 240, 35, (uint16_t*)BANK_B, 8);
 }
 
 void initSpritesOnce() {
@@ -70,23 +70,23 @@ void initSpritesOnce() {
   wing.setAttribute(PSRAM_ENABLE, false);
   flag.setAttribute(PSRAM_ENABLE, false);
 
-  gaugeBack.setColorDepth(16);
+  gaugeBack.setColorDepth(8);
   gaugeBack.createSprite(240, 240);
   gaugeBack.setPivot(120, 120);
 
-  horizon.setColorDepth(16);
+  horizon.setColorDepth(8);
   horizon.createSprite(240, 240);
   horizon.setPivot(120, 120);
   updateHorizonSprite();
 
-  wing.setColorDepth(16);
+  wing.setColorDepth(8);
   wing.createSprite(240, 30);
-  wing.pushImage(0, 0, 240, 30, WING);
+  wing.pushImage(0, 0, 240, 30, (uint16_t*)WING, 8);
 
-  flag.setColorDepth(16);
+  flag.setColorDepth(8);
   flag.createSprite(62, 80);
   flag.setPivot(0, 80);
-  flag.pushImage(0, 0, 62, 80, FLAG);
+  flag.pushImage(0, 0, 62, 80, (uint16_t*)FLAG, 8);
 }
 
 void plotGauge() {
@@ -96,11 +96,11 @@ void plotGauge() {
   horizon.pushRotated(&gaugeBack, SaiBank);
 
   // Wing ohne teure 0°-Rotation direkt kopieren (Y-Position angepasst an SaiPitchAdj)
-  wing.pushToSprite(&gaugeBack, 0, 110 - (SaiPitchAdj - 110), 0x0000);
+  wing.pushToSprite(&gaugeBack, 0, 110 - (SaiPitchAdj - 110), 0x00);
 
   if (SaiWarningFlag > -20) {
     gaugeBack.setPivot(0, 125);
-    flag.pushRotated(&gaugeBack, SaiWarningFlag, 0x0000);
+    flag.pushRotated(&gaugeBack, SaiWarningFlag, 0x00);
     gaugeBack.setPivot(120, 120);
   }
 
