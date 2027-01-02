@@ -71,7 +71,7 @@ f16var* vars[] = {
   , new f16varS(DEDLINE3, MODDED, 255, 0, "                         " )
   , new f16varS(DEDLINE4, MODDED, 255, 0, "                         " )
   , new f16varS(DEDLINE5, MODDED, 255, 0, "                         " )
-  , new f16varI(FUELFLOW, MODFFI, 0, 0, 0)          // FIXXXME check for module parameters
+  , new f16varL(FUELFLOW, MODFFI, 0, 0, 0)          // FIXXXME check for module parameters
   , new f16varI(OILPRESS, MODX27VID, 0, 0, 0)
   , new f16varI(NOZZLEPOS, MODX27VID, 1, 0, 0)
   , new f16varI(RPM, MODX27VID, 2, 0, 0)
