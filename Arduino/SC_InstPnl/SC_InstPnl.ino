@@ -205,6 +205,13 @@ bool checkBit(unsigned long var, unsigned long bit) {
 }
 
 void setupModules() {
+  #ifdef BUPADI
+    setupBackupADI();
+  #endif
+  #ifdef MIMAGSWITCH
+
+  #endif
+
   #ifdef LED_MM5451
     SetupLED_MM5451();
   #endif
