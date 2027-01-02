@@ -395,6 +395,11 @@ void outputVars() {
         break;
     #endif
 
+    #ifdef BUPADI
+      case MODBUPADI:
+        UpdateBackupADI(i);
+        break;
+    #endif
 
 
   }
@@ -442,8 +447,10 @@ void setup() {
 
 	setupModules();
 
-	//SERIALCOM.println("Setup Done");
-  sendConnectReply();
+	sprintf(rbMsg, "InstPanel Setup Done");
+	sendReadBackString(rbMsg);
+
+    sendConnectReply();
 }
 
 void loop() {
