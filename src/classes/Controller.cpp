@@ -487,6 +487,38 @@ void Controller::addVarDataToUpdateString(unsigned char varNum, std::vector<char
         }
         break;
 
+// ADI Data
+    case ADIPITCH:
+        if (data->adiPitch != prevData->adiPitch) {
+            buildVarString(varNum, data->adiPitch, updateString);
+        }
+        break;
+    case ADIROLL:
+        if (data->adiRoll != prevData->adiRoll) {
+            buildVarString(varNum, data->adiRoll, updateString);
+        }
+        break;
+    case ADIILSHORPOS:
+        if (data->adiIlsHorPos != prevData->adiIlsHorPos) {
+            buildVarString(varNum, data->adiIlsHorPos, updateString);
+        }
+        break;
+    case ADIILSVERPOS:
+        if (data->adiIlsVerPos != prevData->adiIlsVerPos) {
+            buildVarString(varNum, data->adiIlsVerPos, updateString);
+        }
+        break;
+    case ADISIDESLIP:
+        if (data->adiSideslip != prevData->adiSideslip) {
+            buildVarString(varNum, data->adiSideslip, updateString);
+        }
+        break;
+    case ADITURNRATE:
+        if (data->adiTurnRate != prevData->adiTurnRate) {
+            buildVarString(varNum, data->adiTurnRate, updateString);
+        }
+        break;
+
 
     default:
         break;
