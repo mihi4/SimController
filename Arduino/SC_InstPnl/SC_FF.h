@@ -15,7 +15,7 @@
 
   #else
     //arduino board with low memory will have to use the buffered mode
-    U8G2_SSD1306_128X64_NONAME_1_4W_SW_SPI DisplayFFI(U8G2_R0, 2/*clock (D0) */, 3/*data (D1) */, 6/*cs*/,5/*dc*/, 4/*reset*/);
+    U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI DisplayFFI(U8G2_R0, /* cs=*/ 6, /* dc=*/ 7, /* reset=*/ U8X8_PIN_NONE);
   #endif
 
   // Change these display sizes if needed
